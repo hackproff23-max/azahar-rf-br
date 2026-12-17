@@ -82,7 +82,7 @@
     <string name="permission_denied">Permissão negada</string>
     <string name="add_games_warning">Pular seleção da pasta de aplicativos?</string>
     <string name="add_games_warning_description">Os softwares não serão exibidos na lista de Aplicativos se uma pasta não for selecionada.</string>
-    <string name="permissions">Premissões</string>
+    <string name="permissions">Permissões</string>
     <string name="select_emulator_data_folders">Pastas de Dados</string>
     <string name="select_emulator_data_folders_description"><![CDATA[Selecione pastas de dados<br/>(Pasta de usuário é necessária)]]></string>
     <string name="permissions_description">Conceda permissões opcionais para usar recursos específicos do emulador.</string>
@@ -219,7 +219,7 @@
     <string name="storage">Armazenamento</string>
     <string name="compress_cia_installs">Comprimir conteúdo CIA instalado</string>
     <string name="compress_cia_installs_description">Comprime o conteúdo dos arquivos CIA ao serem instalados no cartão SD emulado. Afeta apenas o conteúdo CIA instalado enquanto a opção estiver ativada.</string>
-    <string name="async_fs_operations">Operações assíncronas do sistema de arquivos</string>
+    <string name="async_fs_operations">Operações assíncronas de arquivos (Melhora velocidade)</string>
     <string name="async_fs_operations_description">Torna assíncronos os acessos ao sistema de arquivos emulado. Reduz consideravelmente os engasgos relacionados ao sistema de arquivos, mas pode aumentar um pouco os tempos de carregamento.</string>
 
     <!-- Camera settings strings -->
@@ -240,14 +240,14 @@
     <string name="graphics_api">API de gráficos</string>
     <string name="spirv_shader_gen">Ativar geração de shaders SPIR-V</string>
     <string name="spirv_shader_gen_description">Emite o fragment shader usado para emular PICA usando SPIR-V em vez de GLSL</string>
-    <string name="disable_spirv_optimizer">Desativar otimizador SPIR-V</string>
+    <string name="disable_spirv_optimizer">Desativar otimizador SPIR-V (Melhora velocidade)</string>
     <string name="disable_spirv_optimizer_description">Desativa a etapa de otimização SPIR-V, reduzindo consideravelmente os travamentos, com impacto mínimo no desempenho.</string>
-    <string name="async_shaders">Habilitar Compilação Assíncrona do Shader</string>
+    <string name="async_shaders">Compilação assíncrona de shaders (Melhora velocidade)</string>
     <string name="async_shaders_description">Compila shaders em segundo plano para reduzir travamentos durante o jogo. Quando ativado, espere falhas gráficas temporárias</string>
     <string name="linear_filtering">Filtragem Linear</string>
     <string name="linear_filtering_description">Ativa a filtragem linear, que suaviza o visual do jogo.</string>
     <string name="use_integer_scaling">Escala Inteira</string>
-    <string name="use_integer_scaling_description">Garante que a tela maior em todos os layouts tenha uma escala inteira de 240px de altura, correspondente à tela original do 3DS.</string>
+    <string name="use_integer_scaling_description">Amplia as telas por um múltiplo inteiro da tela original do 3DS. Em layouts com telas de tamanhos diferentes, a maior usa a escala inteira.</string>
     <string name="texture_filter_name">Filtro de texturas</string>
     <string name="texture_filter_description">Aprimora o visual dos aplicativos ao aplicar filtros às texturas. Os filtros compatíveis são: Anime4K Ultrafast, Bicúbico, ScaleForce, xBRZ Freescale e MMPX.</string>
     <string name="delay_render_thread">Atrasar Thread de Renderização do Aplicativo</string>
@@ -261,7 +261,7 @@
     <string name="use_skip_duplicate_frames_description">Ignora a exibição de quadros que não são únicos. Também permite que ferramentas externas de geração de quadros funcionem corretamente com jogos a 30 fps.</string>
     <string name="shaders_accurate_mul">Multiplicação precisa</string>
     <string name="shaders_accurate_mul_description">Utiliza uma multiplicação mais precisa de shaders no hardware, o que pode corrigir problemas visuais. Quando ativada, pode haver redução no desempenho.</string>
-    <string name="asynchronous_gpu">Habilitar Emulação de GPU Assíncrona </string>
+    <string name="asynchronous_gpu">Emulação de GPU assíncrona (Melhora velocidade)</string>
     <string name="asynchronous_gpu_description">Usa uma thread separada para emular a GPU de forma assíncrona. Esta opção aprimora o desempenho quando ativada.</string>
     <string name="frame_limit_enable">Limite de velocidade</string>
     <string name="frame_limit_enable_description">Quando ativo, a velocidade de emulação será limitada à uma porcentagem especificada da velocidade normal. Se desativado, a velocidade de emulação será destravada e a tecla de atalho do turbo não irá funcionar.</string>
@@ -273,7 +273,7 @@
     <string name="turbo_limit_description">Limite de velocidade da emulação usado enquanto a tecla de atalho turbo está ativa.</string>
     <string name="expand_to_cutout_area">Expandir para a área recortada</string>
     <string name="expand_to_cutout_area_description">Expande a área da tela para incluir a área recortada (ou notch).</string>
-    <string name="internal_resolution">Resolução Interna</string>
+    <string name="internal_resolution">Resolução interna (Menor melhora velocidade)</string>
     <string name="internal_resolution_description">Especifica a resolução utilizada para renderização. Uma resolução alta melhorará muito a qualidade visual, mas poderá também impactar muito no desempenho e causar defeitos em certos aplicativos.</string>
     <string name="internal_resolution_setting_auto">Automático (tamanho da tela)</string>
     <string name="internal_resolution_setting_1x">Nativo (400x240)</string>
@@ -285,7 +285,7 @@
     <string name="render3d_description">Escolha o modo 3D estereoscópico para a renderização 3D. Os modos Lado a Lado são os mais comuns atualmente. Os modos Anáglifo e Entrelaçado serão sempre aplicados a todas as telas conectadas.</string>
     <string name="factor3d">Profundidade</string>
     <string name="factor3d_description">Especifica o valor do controle deslizante 3D. Deve ser definido como superior a 0% quando o 3D Estereoscópico estiver ativado.\nNota: Valores de profundidade acima de 100% não são possíveis no hardware real e podem causar problemas gráficos</string>
-    <string name="disable_right_eye_render">Desativar a renderização do olho direito</string>
+    <string name="disable_right_eye_render">Desativar renderização do olho direito (Melhora velocidade)</string>
     <string name="disable_right_eye_render_description">Melhora muito o desempenho em alguns aplicativos, mas pode causar piscadas em outros.</string>
     <string name="swap_eyes_3d">Inverter Olhos</string>
     <string name="swap_eyes_3d_description">Inverte qual olho é exibido em cada lado. Combinado com o modo Lado a Lado, torna possível ver em 3D cruzando os olhos!</string>
@@ -301,8 +301,8 @@
     <string name="cardboard_x_shift_description">Especifica a porcentagem de espaço vazio para deslocar as telas horizontalmente. Os valores positivos aproximam os dois olhos do meio, enquanto os valores negativos os afastam.</string>
     <string name="cardboard_y_shift">Deslocamento Vertical</string>
     <string name="cardboard_y_shift_description">Especifica a porcentagem de espaço vazio para deslocar as telas verticalmente. Valores positivos movem os dois olhos para baixo, enquanto valores negativos os movem para cima.</string>
-    <string name="use_shader_jit">Sombreador JIT</string>
-    <string name="use_disk_shader_cache">Cache de Sombreadores em Disco</string>
+    <string name="use_shader_jit">Sombreador JIT (Melhora velocidade)</string>
+    <string name="use_disk_shader_cache">Cache de shaders em disco (Melhora velocidade)</string>
     <string name="use_disk_shader_cache_description">Reduz as interrupções armazenando e carregando os sombreadores gerados no disco. Não pode ser usado sem ativar o Sombreador de Hardware.</string>
     <string name="utility">Utilitário</string>
     <string name="dump_textures">Extrair Texturas</string>
@@ -326,13 +326,13 @@
     <string name="sound_output_mode">Modo de Saída de Som</string>
 
     <!-- Debug settings strings -->
-    <string name="cpu_jit">CPU JIT</string>
+    <string name="cpu_jit">CPU JIT (Melhora velocidade)</string>
     <string name="cpu_jit_description">Utiliza um compilador Just-in-Time (JIT) para emulação da CPU. Quando ativado, o desempenho do jogo será consideravelmente melhorado.</string>
-    <string name="hw_shaders">Ativar Shaders via Hardware</string>
+    <string name="hw_shaders">Ativar shaders via hardware (Melhora velocidade)</string>
     <string name="hw_shaders_description">Utiliza o hardware para emular os shaders do 3DS. Quando ativado, o desempenho do jogo será consideravelmente melhorado.</string>
     <string name="cpu_clock_speed">Velocidade do Clock da CPU</string>
     <string name="vsync">Ativar sincronização vertical</string>
-    <string name="vsync_description">Sincroniza a taxa de quadros do jogo com a taxa de atualização do seu dispositivo. Pode causar latência de entrada adicional, mas pode reduzir o \"tearing\" (rasgo de tela) em alguns casos.</string>
+    <string name="vsync_description">Mostra todos os quadros em ordem e em ritmo constante, junto com a taxa de atualização do aparelho. Desligado, um quadro mais novo pode substituir o que espera para ser exibido, deixando o movimento irregular.</string>
     <string name="renderer_debug">Renderizador de Depuração</string>
     <string name="renderer_debug_description">Registre informações adicionais de depuração relacionadas a gráficos. Quando ativado, o desempenho do jogo será significativamente reduzido.</string>
     <string name="instant_debug_log">Limpar a Saída do Log a Cada Mensagem</string>
@@ -345,7 +345,7 @@
     <string name="enable_rpc_server_desc">Ativa o servidor RPC na porta 45987. Isso permite ler e escrever remotamente a memória do sistema emulado.</string>
     <string name="toggle_unique_data_console_type">Alternar tipo de console de dados únicos</string>
     <string name="toggle_unique_data_console_type_desc">Alterna o tipo de console de dados únicos (Old 3DS &#8596; New 3DS) para permitir o download do firmware do sistema oposto nas configurações do sistema. </string>
-    <string name="shader_jit">Ativar Shader JIT</string>
+    <string name="shader_jit">Ativar Shader JIT (Melhora velocidade)</string>
     <string name="shader_jit_description">Usa o mecanismo JIT em vez do interpretador para a emulação de shaders por software.</string>
 
   <!-- Layout settings strings -->
@@ -563,10 +563,10 @@
     <!-- Software Keyboard -->
     <string name="software_keyboard">Teclado virtual</string>
     <string name="i_forgot">Esqueci</string>
-    <string name="fixed_length_required">O tamanho do texto não está correto (precisa ter %dcaracteres)</string>
+    <string name="fixed_length_required">O tamanho do texto está incorreto (deve ter %d caracteres)</string>
     <string name="max_length_exceeded">O texto é muito longo (não deve ter mais que %d caracteres)</string>
-    <string name="blank_input_not_allowed">Controle vazio não é permitido</string>
-    <string name="empty_input_not_allowed">Controle vazio não é permitido</string>
+    <string name="blank_input_not_allowed">Não é permitido deixar em branco</string>
+    <string name="empty_input_not_allowed">Não é permitido deixar vazio</string>
     <string name="invalid_input">Entrada inválida</string>
 
     <!-- Mii Selector -->
@@ -586,7 +586,7 @@
     <string name="abort_button">Parar</string>
     <string name="continue_button">Continuar</string>
     <string name="system_archive_not_found">Arquivo de Sistema Não Encontrado</string>
-    <string name="system_archive_not_found_message">%sestá faltando. Por favor, descarregue os arquivos do seu sistema.\nContinuar a emulação pode resultar em falhas e bugs.</string>
+    <string name="system_archive_not_found_message">%s está faltando. Extraia os arquivos do sistema.\nContinuar pode causar falhas e bugs.</string>
     <string name="cia_file_not_found">A Instalação Falhou. O arquivo CIA não foi encontrado.</string>
     <string name="system_archive_general">Um arquivo de sistema</string>
     <string name="save_load_error">Erro ao Salvar/Carregar</string>
@@ -595,7 +595,7 @@
     <string name="unsupported_encrypted">Aplicativo criptografado não suportado</string>
     <string name="invalid_system_mode">Modo de sistema inválido</string>
     <string name="invalid_system_mode_message">Novos aplicativos exclusivos do New 3DS não podem ser carregados sem ativar o modo New 3DS.</string>
-    <string name="savestate_build_mismatch_message"><![CDATA[Não foi possível carregar o savestate porque ele foi criado em uma versão diferente do Azahar:<br/><b>Azahar %1$s</b>.<br/><br/>Por favor, leia nossa publicação no blog <br/><br/>Para recuperar seu progresso, faça downgrade para o <b>Azahar %1$s</b>, carregue este savestate e use a função de salvamento integrada do aplicativo.]]></string>
+    <string name="savestate_build_mismatch_message"><![CDATA[Não foi possível carregar o savestate porque ele foi criado em outra versão do Azahar:<br/><b>Azahar %1$s</b>.<br/><br/>Leia no blog <a href="https://azahar-emu.org/blog/understanding-save-states/">entendendo os save states</a>.<br/><br/>Para recuperar o progresso, volte para o <b>Azahar %1$s</b>, carregue o savestate e salve pelo próprio jogo.]]></string>
 
     <!-- Disk Shader Cache -->
     <string name="preparing_shaders">Preparando Shaders</string>
@@ -659,7 +659,7 @@
     <string name="performance_overlay_background_description">Adiciona um plano de fundo atrás do overlay para uma leitura mais fácil.</string>
 
     <!-- Cheats -->
-    <string name="cheats">Truques</string>
+    <string name="cheats">Trapaças</string>
     <string name="cheats_add">Adicionar Trapaça</string>
     <string name="cheats_name">Nome</string>
     <string name="cheats_notes">Notas</string>
@@ -669,7 +669,7 @@
     <string name="cheats_delete_confirmation">Deseja mesmo apagar \"%1$s\"?</string>
     <string name="cheats_error_no_name">O nome não pode estar vazio</string>
     <string name="cheats_error_no_code_lines">O código não pode estar vazio</string>
-    <string name="cheats_error_on_line">Erro on-line %1$d</string>
+    <string name="cheats_error_on_line">Erro na linha %1$d</string>
 
     <!-- CIA Install -->
     <plurals name="cia_install_toast">
@@ -895,7 +895,7 @@
     <string name="saudi_arabia">Arábia Saudita</string>
     <string name="syria">Síria</string>
     <string name="bahrain">Bahrein</string>
-    <string name="jordan">Jordan</string>
+    <string name="jordan">Jordânia</string>
     <string name="san_marino">San Marino</string>
     <string name="vatican_city">Cidade do Vaticano</string>
     <string name="bermuda">Bermudas</string>
@@ -1035,4 +1035,173 @@
     <string name="update_check_channel_stable">Estável</string>
     <string name="update_check_channel_prerelease">Pré-lançamento</string>
 
+    <string name="games_folders_message">O Azahar lista os aplicativos destas pastas. Remover uma pasta da lista não apaga nada.</string>
+    <string name="games_folders_empty">Nenhuma pasta adicionada ainda</string>
+    <string name="add_games_folder">Adicionar pasta</string>
+    <string name="remove_games_folder">Remover da lista</string>
+    <string name="games_folder_already_added">Esta pasta já está na lista</string>
+    <string name="citra_description">Um emulador de 3DS de código aberto\nLicenciado sob a GPLv3 ou qualquer versão posterior</string>
+    <string name="custom_driver_non_adreno_warning">GPU não Adreno detectada</string>
+    <string name="custom_driver_non_adreno_warning_description">A maioria dos drivers personalizados é feita para GPUs Qualcomm Adreno; instale apenas um driver feito para a sua GPU. Se um driver não carregar, o Azahar usará o driver do sistema. Se os aplicativos travarem, selecione \"Driver de GPU do sistema\".</string>
+    <string name="notifications_permission">Notificações</string>
+    <string name="notifications_permission_description">Conceda a permissão de notificação com o botão abaixo.</string>
+    <string name="lan_permission">Acesso à rede local</string>
+    <string name="lan_permission_description">Conceda acesso à rede local para conectar a um 3DS real na configuração do sistema e em outras funções.</string>
+    <string name="lan_warning_description">O Azahar precisa de permissão para acessar a rede local para conectar a um 3DS real na configuração do sistema e em outras funções.</string>
+    <string name="missing_permissions">Permissões ausentes</string>
+    <string name="lan_permission_lost">O Azahar perdeu a permissão para acessar a rede local. Isso pode acontecer após atualizações do aplicativo ou do Android. Conceda a permissão novamente na próxima tela para continuar.</string>
+    <string name="lan_permission_manual">Conceda a permissão \"Dispositivos por perto\".</string>
+    <string name="controller_reset_all">Redefinir todos os mapeamentos para o global</string>
+    <string name="controller_reset_all_confirm">Isso redefinirá todos os mapeamentos de controle para o mapeamento global.</string>
+    <string name="turbo_toggle_hotkey">Turbo (alternar)</string>
+    <string name="turbo_hold_hotkey">Turbo (segurar)</string>
+    <string name="swap_left_stick_dpad">Trocar analógico esquerdo e D-Pad</string>
+    <string name="swap_left_stick_dpad_description">O D-pad do controle move o Circle Pad, e o analógico esquerdo aciona o D-Pad. Os controles na tela não mudam.</string>
+    <string name="left_stick_dpad_swapped_toast">Analógico esquerdo e D-Pad trocados</string>
+    <string name="left_stick_dpad_normal_toast">Analógico esquerdo e D-Pad de volta ao normal</string>
+    <string name="per_app_settings_unsupported">Configurações por aplicativo não suportadas</string>
+    <string name="per_app_settings_unsupported_description">Este aplicativo não suporta configurações próprias, talvez por ser um homebrew.</string>
+    <string name="stand_in_shaders">Shaders substitutos</string>
+    <string name="stand_in_shaders_description">Desenha o que ainda espera pelo shader com um shader genérico em vez de omitir por alguns quadros, removendo as falhas temporárias da compilação assíncrona. Automático usa quando a GPU consegue fazer isso sem demorar mais. Ligado usa em qualquer GPU capaz, e esses quadros podem demorar bem mais. Somente Vulkan</string>
+    <string name="stand_in_shaders_auto">Automático</string>
+    <string name="stand_in_shaders_on">Ligado</string>
+    <string name="screen_upscaling">Ampliação da tela (upscaling)</string>
+    <string name="screen_upscaling_description">Como as telas são ampliadas até o tamanho exibido quando a resolução interna é menor. Leve custa menos, depois Cúbico e SGSR (Snapdragon Game Super Resolution). Com Nenhum, fica a cargo da filtragem linear. Somente Vulkan.</string>
+    <string name="screen_upscaling_filter">Nenhum</string>
+    <string name="screen_upscaling_light">Leve</string>
+    <string name="screen_upscaling_cubic">Cúbico</string>
+    <string name="screen_upscaling_sharpness">Nitidez da ampliação</string>
+    <string name="screen_upscaling_sharpness_value">Nitidez da ampliação: %1$d%%</string>
+    <string name="screen_upscaling_sharpness_description">Quanto a ampliação realça a imagem. Abaixo de 100% deixa mais suave.</string>
+    <string name="screen_upscaling_bottom">Ampliar a tela inferior</string>
+    <string name="screen_upscaling_bottom_description">Aplica a ampliação também na tela inferior, não só na superior.</string>
+    <string name="screen_supersampling">Superamostragem</string>
+    <string name="screen_supersampling_description">Com resolução interna acima da tela, cada pixel é a média de todos os pixels renderizados que cobre, suavizando bordas e detalhes. Desligado, a imagem é apenas filtrada até a tela. Somente Vulkan.</string>
+    <string name="output_resolution">Resolução de saída (Menor melhora velocidade)</string>
+    <string name="output_resolution_description">Parte da resolução da tela que é desenhada; a tela amplia o resultado. Menor é mais rápido em GPUs fracas. Sem ampliação, as telas não são desenhadas maiores que os pixels do jogo. Somente Vulkan.</string>
+    <string name="output_resolution_value">Resolução de saída: %1$d%%</string>
+    <string name="post_processing_shader">Shader de pós-processamento</string>
+    <string name="post_processing_shader_description">Desenha as telas com um shader seu: um arquivo .glsl na pasta shaders da pasta do Azahar. Substitui a ampliação da tela.</string>
+    <string name="post_processing_shader_description_presets">Desenha as telas com um shader: um seu (arquivo .glsl na pasta shaders do Azahar) ou, com Vulkan e 3D desligado, um preset do RetroArch (grades LCD, CRT, cores, nitidez e mais) do pacote do libretro, baixado aqui. Substitui a ampliação da tela.</string>
+    <string name="post_processing_shader_none">Nenhum</string>
+    <string name="shader_preset_vulkan_only">%1$s (somente Vulkan)</string>
+    <string name="shader_preset_3d_off_only">%1$s (somente com 3D desligado)</string>
+    <string name="shader_pack_download_item">Baixar shaders do RetroArch…</string>
+    <string name="shader_pack_update_item">Baixar os shaders mais novos do RetroArch…</string>
+    <string name="shader_pack_download">Baixar shaders do RetroArch</string>
+    <string name="shader_pack_download_first">Os presets do RetroArch vêm do pacote de shaders do libretro, baixado na pasta do app (cerca de 55 MB, 85 MB extraído). Baixar agora?</string>
+    <string name="shader_pack_update_confirm">Baixa o pacote mais novo do libretro (cerca de 55 MB) no lugar do atual. Baixar agora?</string>
+    <string name="shader_pack_download_button">Baixar</string>
+    <string name="shader_pack_downloading">Baixando shaders do RetroArch</string>
+    <string name="shader_pack_connecting">Conectando…</string>
+    <string name="shader_pack_unpacking">Extraindo…</string>
+    <string name="shader_pack_download_failed">Não foi possível baixar os shaders</string>
+    <string name="mod_badge_60_desc">Mod de 60 FPS disponível</string>
+    <string name="mod_badge_120_desc">Mod de 120 FPS disponível</string>
+    <string name="mods">Mods</string>
+    <string name="mods_builtin_section">Mods integrados</string>
+    <string name="mods_external_section">Mods externos</string>
+    <string name="mods_add_folder">Adicionar pasta</string>
+    <string name="mods_none">Não há mods integrados para este jogo.</string>
+    <string name="mods_external_none">Nenhum mod externo adicionado. Toque em Adicionar pasta para importar uma pasta com code.ips, code.bps, exheader.bin, exefs/ ou romfs/.</string>
+    <string name="mods_external_legacy_hint">Nota: arquivos de mod não gerenciados também foram encontrados em load/mods/%1$s/ e continuarão ativos.</string>
+    <string name="mods_external_added">%1$s adicionado</string>
+    <string name="mods_external_open_failed">Não foi possível abrir a pasta selecionada.</string>
+    <string name="mods_external_no_files">Nenhum arquivo de mod nesta pasta. Escolha uma pasta com code.ips, code.bps, exheader.bin, exefs/ ou romfs/.</string>
+    <string name="mods_external_storage_error">Não foi possível acessar a pasta de mods do Azahar.</string>
+    <string name="mods_external_copy_failed">Falha ao copiar os arquivos do mod.</string>
+    <string name="mods_delete_title">Remover mod externo?</string>
+    <string name="mods_delete_message">Remover \"%1$s\" do Azahar? Sua pasta original não será excluída.</string>
+    <string name="mods_delete_confirm">Remover</string>
+    <string name="mods_delete_content_desc">Remover %1$s</string>
+    <string name="mods_part_code_ips">Patch de código (IPS)</string>
+    <string name="mods_part_code_bps">Patch de código (BPS)</string>
+    <string name="mods_part_code_bin">Binário de código</string>
+    <string name="mods_part_exheader">ExHeader</string>
+    <string name="mods_part_romfs_bin">Imagem RomFS</string>
+    <string name="mods_part_romfs_files">RomFS (%1$d arquivos)</string>
+    <string name="mods_part_other">Arquivos de mod</string>
+    <string name="mods_conflict_title">Conflito de mods detectado</string>
+    <string name="mods_conflict_message">Ativar \"%1$s\" pode conflitar com mods ativos:\n\n%2$s</string>
+    <string name="mods_conflict_enable_anyway">Ativar mesmo assim</string>
+    <string name="mods_conflict_keep_disabled">Manter desativado</string>
+    <string name="mods_conflict_exheader">Os dois mods têm exheader.bin; só um pode ser carregado.</string>
+    <string name="mods_conflict_code_overlap">Os dois mods alteram partes sobrepostas do código do jogo.</string>
+    <string name="mods_conflict_code_binary">Os dois mods modificam o executável (code.bps / code.bin) e não podem ser combinados com segurança.</string>
+    <string name="mods_conflict_romfs_bin">Os dois mods substituem todo o RomFS (romfs.bin); só um pode ser carregado.</string>
+    <string name="mods_conflict_romfs_bin_layered">Um romfs.bin completo se sobrepõe aos arquivos LayeredFS (romfs/) do outro mod.</string>
+    <string name="mods_conflict_romfs_files">Os dois mods modificam %1$d arquivo(s) iguais do RomFS (ex.: %2$s).</string>
+    <string name="mods_conflict_builtin_exheader">%1$s não suporta o exheader.bin deste mod e será ignorado na inicialização.</string>
+    <string name="mods_conflict_builtin_code_binary">Este mod substitui ou altera o executável do jogo e pode quebrar %1$s.</string>
+    <string name="mods_for_version">Para %1$s.</string>
+    <string name="mods_needs_120hz">Requer uma tela de 120 Hz.</string>
+    <string name="mods_credit">Créditos: %1$s</string>
+    <string name="use_limit_frames_ahead_of_gpu">Limitar quadros à frente da GPU</string>
+    <string name="use_limit_frames_ahead_of_gpu_description">Limita quantos quadros a emulação pode ficar à frente da GPU. Ativar pode reduzir o atraso dos controles, mas pode diminuir o desempenho.</string>
+    <string name="dynamic_resolution">Resolução dinâmica (Melhora velocidade)</string>
+    <string name="dynamic_resolution_description">Reduz a resolução interna, no máximo à metade, quando a GPU não acompanha o jogo, e aumenta quando consegue. A imagem pausa um instante a cada troca. Somente Vulkan.</string>
+    <string name="bottom_resolution">Resolução da tela inferior (Menor melhora velocidade)</string>
+    <string name="bottom_resolution_description">Renderiza a tela inferior em resolução própria. Menor que a da superior economiza GPU quando a tela inferior é exibida pequena. Somente Vulkan.</string>
+    <string name="bottom_resolution_same_as_top">Igual à tela superior</string>
+    <string name="bottom_resolution_1x">Nativo (320x240)</string>
+    <string name="use_native_execution">Execução de código nativo (Melhora velocidade)</string>
+    <string name="use_native_execution_description">Executa o código do jogo direto no processador do aparelho quando ele suporta ARM 32 bits; o JIT cuida só do resto. Precisa do CPU JIT. Requer reiniciar.</string>
+    <string name="use_fastinterp">Usar interpretador rápido (Melhora velocidade)</string>
+    <string name="use_fastinterp_description">Com o CPU JIT desativado, usa o interpretador rápido em vez do antigo. Requer reiniciar.</string>
+    <string name="game_card_read_timing">Tempo de leitura do cartucho</string>
+    <string name="game_card_read_timing_description">Os dados são lidos tão devagar quanto num cartucho real, e o carregamento demora várias vezes mais. Corrige jogos que dependem desse tempo, como os menus quebrados de Ridge Racer 3D.</string>
+    <string name="wide_top_screen">Tela superior em 16:9</string>
+    <string name="wide_top_screen_description">Mostra a tela superior em 16:9, com mais cenário nas laterais quando o jogo permite. A tela inferior mantém o formato. Somente Vulkan.</string>
+    <string name="reset_all_settings">Redefinir todas as configurações</string>
+    <string name="reset_all_settings_description">Todas as configurações voltarão ao padrão, inclusive as de cada aplicativo. Não é possível desfazer.</string>
+    <string name="reset_settings_to_global">Redefinir configurações do aplicativo</string>
+    <string name="reset_settings_to_global_description">As configurações próprias deste aplicativo voltarão ao valor global. Não é possível desfazer.</string>
+    <string name="reset_setting_global_confirmation">Redefinir esta configuração para o valor global?</string>
+    <string name="application_settings">Configurações do aplicativo</string>
+    <string name="global_settings">Configurações globais</string>
+    <string name="use_global">Personalizado: segure para voltar ao global</string>
+    <string name="editing_global_when_customized">Nota: há um valor personalizado ativo, mas você está editando as configurações globais.</string>
+    <string name="invalid_rom">ROM inválida</string>
+    <string name="loader_error_invalid_format_description"><![CDATA[Formato de arquivo não suportado.<br>Use um destes formatos:<ul><li>Imagens de cartucho: <b>.cci/.zcci/.bcci/.3ds</b></li><li>Arquivos instaláveis: <b>.cia/.zcia/.bcia</b></li><li>Homebrew: <b>.3dsx/.z3dsx</b></li><li>Contêineres NCCH: <b>.cxi/.zcxi/.bcxi/.app</b></li><li>Arquivos ELF: <b>.elf/.axf</b></li></ul>]]></string>
+    <string name="core_error_shader_cache_crash">Falha no cache de shaders</string>
+    <string name="no_savestates">Nenhum estado salvo encontrado</string>
+    <string name="savestate_error_message"><![CDATA[Não foi possível criar ou restaurar o estado salvo.<br/><br/>%1$s]]></string>
+    <string name="shader_cache_crash">Falha no cache de shaders</string>
+    <string name="shader_cache_crash_message"><![CDATA[O Azahar fechou inesperadamente ao montar o cache de shaders deste título. O driver gráfico pode ter travado em um shader salvo, e continuar pode travar de novo.<br/><br/>Para redefinir o cache, segure o aplicativo na lista e toque em <b>Excluir Cache de Shaders</b>.]]></string>
+    <string name="game_context_region">Região:</string>
+    <string name="game_context_playtime">Tempo de jogo:</string>
+    <string name="hitch_overlay_show">Mostrar sobreposição de engasgos</string>
+    <string name="north_america">América do Norte</string>
+    <string name="europe">Europa</string>
+    <string name="korea">Coreia</string>
+    <string name="region_free">Região livre</string>
+    <string name="invalid_region">Região inválida</string>
+    <string name="region_get_error">ERRO, POR FAVOR REPORTE</string>
+    <string name="anime4k">Anime4K (somente OpenGL)</string>
+    <string name="incompatible_texture_filter">Filtro de textura incompatível</string>
+    <string name="incompatible_texture_filter_description">O filtro selecionado (Anime4K) não é compatível com o Vulkan.\nO filtro será definido como Nenhum.</string>
+    <string name="update_home_description">Procurar uma versão mais nova no GitHub e instalar.</string>
+    <string name="update_checking">Procurando atualizações…</string>
+    <string name="update_title">%1$s %2$s está disponível</string>
+    <string name="update_title_candidate">%1$s %2$s (candidata a lançamento) está disponível</string>
+    <string name="update_installed">Esta é a %1$s %2$s.</string>
+    <string name="update_candidate_label">Candidata a lançamento: versão de teste antes do lançamento oficial.</string>
+    <string name="update_candidate_warning_title">Instalar versão candidata?</string>
+    <string name="update_candidate_warning">%1$s %2$s é uma candidata a lançamento, ainda em teste. Pode ter falhas que as versões oficiais não têm.</string>
+    <string name="update_candidate_install">Instalar mesmo assim</string>
+    <string name="update_no_notes">Sem notas de versão.</string>
+    <string name="update_download">Baixar e instalar</string>
+    <string name="update_later">Depois</string>
+    <string name="update_retry">Tentar novamente</string>
+    <string name="update_downloading">Baixando…</string>
+    <string name="update_downloading_size">Baixando… %1$d%% (%2$s de %3$s)</string>
+    <string name="update_download_failed">Não foi possível baixar a atualização: %1$s</string>
+    <string name="update_install_failed">Não foi possível instalar a atualização: %1$s</string>
+    <string name="update_none">%1$s %2$s é a versão mais recente.</string>
+    <string name="update_check_failed">Não foi possível procurar atualizações: %1$s</string>
+    <string name="update_error_other_file">o arquivo baixado não é o listado no lançamento</string>
+    <string name="update_error_not_an_app">o arquivo baixado não é um aplicativo</string>
+    <string name="update_error_other_app">o download é %1$s, não este app</string>
+    <string name="update_error_other_key">o download não foi assinado com a chave deste app</string>
+    <string name="update_error_not_newer">o download não é mais novo que este app</string>
 </resources>
