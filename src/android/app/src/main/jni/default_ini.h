@@ -282,6 +282,17 @@ static const char* android_config_default_file_content = (BOOST_HANA_STRING(R"(
 # libretro's shader pack the app downloads; none where empty. Vulkan only.
 )") DECLARE_KEY(shader_preset) BOOST_HANA_STRING(R"(
 
+# Colour controls of the presented picture (Vulkan only)
+# -100 - 100: 0 (default) is neutral
+)") DECLARE_KEY(color_brightness) BOOST_HANA_STRING(R"(
+)") DECLARE_KEY(color_contrast) BOOST_HANA_STRING(R"(
+)") DECLARE_KEY(color_saturation) BOOST_HANA_STRING(R"(
+)") DECLARE_KEY(color_gamma) BOOST_HANA_STRING(R"(
+)") DECLARE_KEY(color_whiteness) BOOST_HANA_STRING(R"(
+)") DECLARE_KEY(color_red) BOOST_HANA_STRING(R"(
+)") DECLARE_KEY(color_green) BOOST_HANA_STRING(R"(
+)") DECLARE_KEY(color_blue) BOOST_HANA_STRING(R"(
+
 # Whether to enable linear filtering or not
 # This is required for some shaders to work correctly
 # 0: Nearest, 1 (default): Linear
