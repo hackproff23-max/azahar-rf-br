@@ -17,6 +17,7 @@ import android.graphics.drawable.VectorDrawable
 import android.os.Build
 import android.util.AttributeSet
 import android.util.DisplayMetrics
+import android.view.Display
 import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.SurfaceView
@@ -778,6 +779,37 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
         refreshControls()
     }
 
+    /**
+     * The width and the height that the camera cutout takes from the display, as a pair.
+     *
+     * The window insets are not there yet when this runs from init, before the view is
+     * attached: the display's own cutout is, and without it the controls were laid out
+     * over the whole display and then clipped by the camera notch.
+     *
+     * The window's cutout ([androidx.core.view.DisplayCutoutCompat]) and the display's
+     * ([android.view.DisplayCutout]) are different types, so each is read on its own and
+     * they are never mixed in one expression.
+     */
+    private fun cutoutMargins(display: Display?): Pair<Int, Int> {
+        val windowCutout = ViewCompat.getRootWindowInsets(this)?.displayCutout
+        if (windowCutout != null) {
+            return Pair(
+                windowCutout.safeInsetLeft + windowCutout.safeInsetRight,
+                windowCutout.safeInsetTop + windowCutout.safeInsetBottom
+            )
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val displayCutout = display?.cutout
+            if (displayCutout != null) {
+                return Pair(
+                    displayCutout.safeInsetLeft + displayCutout.safeInsetRight,
+                    displayCutout.safeInsetTop + displayCutout.safeInsetBottom
+                )
+            }
+        }
+        return Pair(0, 0)
+    }
+
     private fun defaultOverlayLandscape() {
         // Get screen size
         val display = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -799,12 +831,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             displayWidth = displayMetrics.widthPixels.toFloat()
             displayHeight = displayMetrics.heightPixels.toFloat()
         }
-        // The window insets are not there yet when this runs from init, before the view is
-        // attached: the display's own cutout is, and without it the controls were laid out
-        // over the whole display and then clipped by the camera notch
-        val cutout = ViewCompat.getRootWindowInsets(this)?.displayCutout ?: display.cutout
-        val marginsX = (cutout?.safeInsetLeft?.plus(cutout.safeInsetRight)) ?: 0
-        val marginsY = (cutout?.safeInsetTop?.plus(cutout.safeInsetBottom)) ?: 0
+        val (marginsX, marginsY) = cutoutMargins(display)
         var maxX = displayWidth - marginsX
         var maxY = displayHeight - marginsY
         // Height and width changes depending on orientation. Use the larger value for height.
@@ -977,12 +1004,7 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             displayWidth = displayMetrics.widthPixels.toFloat()
             displayHeight = displayMetrics.heightPixels.toFloat()
         }
-        // The window insets are not there yet when this runs from init, before the view is
-        // attached: the display's own cutout is, and without it the controls were laid out
-        // over the whole display and then clipped by the camera notch
-        val cutout = ViewCompat.getRootWindowInsets(this)?.displayCutout ?: display.cutout
-        val marginsX = (cutout?.safeInsetLeft?.plus(cutout.safeInsetRight)) ?: 0
-        val marginsY = (cutout?.safeInsetTop?.plus(cutout.safeInsetBottom)) ?: 0
+        val (marginsX, marginsY) = cutoutMargins(display)
         var maxX = displayWidth - marginsX
         var maxY = displayHeight - marginsY
         // Height and width changes depending on orientation. Use the larger value for height.
