@@ -272,6 +272,20 @@ class InputOverlayDrawableJoystick(
         controlPositionY = y
     }
 
+    /** Moves the whole joystick by that much, inner stick and all. */
+    fun moveBy(deltaX: Int, deltaY: Int) {
+        if (deltaX == 0 && deltaY == 0) {
+            return
+        }
+        controlPositionX += deltaX
+        controlPositionY += deltaY
+        bounds = Rect(bounds).apply { offset(deltaX, deltaY) }
+        virtBounds = Rect(virtBounds).apply { offset(deltaX, deltaY) }
+        origBounds = Rect(origBounds).apply { offset(deltaX, deltaY) }
+        boundsBoxBitmap.bounds = virtBounds
+        setInnerBounds()
+    }
+
     private val currentStateBitmapDrawable: BitmapDrawable
         get() = if (pressedState) pressedStateInnerBitmap else defaultStateInnerBitmap
 

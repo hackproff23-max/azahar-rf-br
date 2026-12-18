@@ -54,9 +54,20 @@ jobs:
       - name: Update Android SDK CMake version
         run: |
           echo "y" | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
+      # librashader runs libretro's RetroArch shader presets; with it in the app the
+      # post-processing shader setting offers downloading the shader pack. The script
+      # pins the commit whose headers are in the tree, and the result is cached by it.
+      - name: Cache librashader
+        uses: actions/cache@v5
+        with:
+          path: shader-runtime
+          key: librashader-9d0116f86aadb866b0275b19a9fe48ee29b165e7-arm64-v8a
+      - name: Build librashader
+        run: ./.ci/build-librashader.sh
       - name: Build
         run: JAVA_HOME=$JAVA_HOME_17_X64 ./.ci/android.sh
         env:
+          SHADER_RUNTIME: ${{ github.workspace }}/shader-runtime
           ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}

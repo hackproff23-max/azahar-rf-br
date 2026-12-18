@@ -10,10 +10,17 @@ fi
 cd src/android
 chmod +x ./gradlew
 
+# librashader, where .ci/build-librashader.sh put it: with it the app offers downloading
+# libretro's shader pack and running its RetroArch presets
+GRADLE_ARGS=()
+if [ -n "${SHADER_RUNTIME:-}" ] && [ -f "${SHADER_RUNTIME}/arm64-v8a/librashader.so" ]; then
+    GRADLE_ARGS+=("-PshaderRuntime=${SHADER_RUNTIME}")
+fi
+
 if [[ "$TARGET" == "googleplay" ]]; then
-    ./gradlew assembleGooglePlayRelease
+    ./gradlew assembleGooglePlayRelease "${GRADLE_ARGS[@]}"
 else
-    ./gradlew assembleVanillaRelease
+    ./gradlew assembleVanillaRelease "${GRADLE_ARGS[@]}"
 fi
 
 ccache -s -v

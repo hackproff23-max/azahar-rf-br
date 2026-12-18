@@ -88,6 +88,39 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
         }
     }
 
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        // The area clear of the camera notch changes with the way round the phone is held,
+        // and the controls keep the places they were saved in: any that would fall under the
+        // notch or off the edge are brought back inside, where they can be seen and touched
+        if (w > 0 && h > 0) {
+            overlayButtons.forEach { button ->
+                val bounds = button.bounds
+                val left = bounds.left.coerceIn(0, maxOf(0, w - bounds.width()))
+                val top = bounds.top.coerceIn(0, maxOf(0, h - bounds.height()))
+                if (left != bounds.left || top != bounds.top) {
+                    button.setBounds(left, top, left + bounds.width(), top + bounds.height())
+                    button.setPosition(left, top)
+                }
+            }
+            overlayDpads.forEach { dpad ->
+                val bounds = dpad.bounds
+                val left = bounds.left.coerceIn(0, maxOf(0, w - bounds.width()))
+                val top = bounds.top.coerceIn(0, maxOf(0, h - bounds.height()))
+                if (left != bounds.left || top != bounds.top) {
+                    dpad.setBounds(left, top, left + bounds.width(), top + bounds.height())
+                    dpad.setPosition(left, top)
+                }
+            }
+            overlayJoysticks.forEach { joystick ->
+                val bounds = joystick.bounds
+                val left = bounds.left.coerceIn(0, maxOf(0, w - bounds.width()))
+                val top = bounds.top.coerceIn(0, maxOf(0, h - bounds.height()))
+                joystick.moveBy(left - bounds.left, top - bounds.top)
+            }
+        }
+    }
+
     override fun draw(canvas: Canvas) {
         super.draw(canvas)
         overlayButtons.forEach { it.draw(canvas) }
@@ -179,11 +212,13 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             var yPosition = event.getY(pointerIndex).toInt()
 
             if (CitraSettings.activeSettings.get(BooleanSetting.EXPAND_TO_CUTOUT_AREA)) {
+                // The controls are drawn in this view, which is kept clear of the cutout, but
+                // the game's surface runs under it: a touch meant for the game's touchscreen
+                // is moved by the cutout on the side it is on, and no further. (The buttons
+                // are hit-tested in this view's own coordinates, as they are drawn.)
                 val cutout = ViewCompat.getRootWindowInsets(this)?.displayCutout
-                val marginsX = (cutout?.safeInsetLeft?.plus(cutout.safeInsetRight)) ?: 0
-                val marginsY = (cutout?.safeInsetTop?.plus(cutout.safeInsetBottom)) ?: 0
-                xPosition += marginsX
-                yPosition += marginsY
+                xPosition += cutout?.safeInsetLeft ?: 0
+                yPosition += cutout?.safeInsetTop ?: 0
             }
 
             var hasActiveButtons = false
@@ -764,7 +799,10 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             displayWidth = displayMetrics.widthPixels.toFloat()
             displayHeight = displayMetrics.heightPixels.toFloat()
         }
-        val cutout = ViewCompat.getRootWindowInsets(this)?.displayCutout
+        // The window insets are not there yet when this runs from init, before the view is
+        // attached: the display's own cutout is, and without it the controls were laid out
+        // over the whole display and then clipped by the camera notch
+        val cutout = ViewCompat.getRootWindowInsets(this)?.displayCutout ?: display.cutout
         val marginsX = (cutout?.safeInsetLeft?.plus(cutout.safeInsetRight)) ?: 0
         val marginsY = (cutout?.safeInsetTop?.plus(cutout.safeInsetBottom)) ?: 0
         var maxX = displayWidth - marginsX
@@ -939,7 +977,10 @@ class InputOverlay(context: Context?, attrs: AttributeSet?) :
             displayWidth = displayMetrics.widthPixels.toFloat()
             displayHeight = displayMetrics.heightPixels.toFloat()
         }
-        val cutout = ViewCompat.getRootWindowInsets(this)?.displayCutout
+        // The window insets are not there yet when this runs from init, before the view is
+        // attached: the display's own cutout is, and without it the controls were laid out
+        // over the whole display and then clipped by the camera notch
+        val cutout = ViewCompat.getRootWindowInsets(this)?.displayCutout ?: display.cutout
         val marginsX = (cutout?.safeInsetLeft?.plus(cutout.safeInsetRight)) ?: 0
         val marginsY = (cutout?.safeInsetTop?.plus(cutout.safeInsetBottom)) ?: 0
         var maxX = displayWidth - marginsX
