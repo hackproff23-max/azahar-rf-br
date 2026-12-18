@@ -98,6 +98,14 @@ enum class IntSetting(
         100
     ),
     OUTPUT_RESOLUTION(SettingKeys.output_resolution(), CitraSettings.SECTION_RENDERER, 100),
+    COLOR_BRIGHTNESS(SettingKeys.color_brightness(), CitraSettings.SECTION_RENDERER, 0),
+    COLOR_CONTRAST(SettingKeys.color_contrast(), CitraSettings.SECTION_RENDERER, 0),
+    COLOR_SATURATION(SettingKeys.color_saturation(), CitraSettings.SECTION_RENDERER, 0),
+    COLOR_GAMMA(SettingKeys.color_gamma(), CitraSettings.SECTION_RENDERER, 0),
+    COLOR_WHITENESS(SettingKeys.color_whiteness(), CitraSettings.SECTION_RENDERER, 0),
+    COLOR_RED(SettingKeys.color_red(), CitraSettings.SECTION_RENDERER, 0),
+    COLOR_GREEN(SettingKeys.color_green(), CitraSettings.SECTION_RENDERER, 0),
+    COLOR_BLUE(SettingKeys.color_blue(), CitraSettings.SECTION_RENDERER, 0),
     DELAY_RENDER_THREAD_US(
         SettingKeys.delay_game_render_thread_us(),
         CitraSettings.SECTION_RENDERER,

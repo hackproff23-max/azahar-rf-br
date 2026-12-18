@@ -313,6 +313,30 @@ static const char* android_config_default_file_content = (BOOST_HANA_STRING(R"(
 # 30 - 100 (default: 100)
 )") DECLARE_KEY(output_resolution) BOOST_HANA_STRING(R"(
 
+# Brightness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
+") DECLARE_KEY(color_brightness) BOOST_HANA_STRING(R"(
+
+# Contrast of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
+") DECLARE_KEY(color_contrast) BOOST_HANA_STRING(R"(
+
+# Saturation of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
+") DECLARE_KEY(color_saturation) BOOST_HANA_STRING(R"(
+
+# Gamma of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
+") DECLARE_KEY(color_gamma) BOOST_HANA_STRING(R"(
+
+# Whiteness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
+") DECLARE_KEY(color_whiteness) BOOST_HANA_STRING(R"(
+
+# Redness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
+") DECLARE_KEY(color_red) BOOST_HANA_STRING(R"(
+
+# Greenness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
+") DECLARE_KEY(color_green) BOOST_HANA_STRING(R"(
+
+# Blueness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
+") DECLARE_KEY(color_blue) BOOST_HANA_STRING(R"(
+
 # Delays the game render thread by the specified amount of microseconds
 # Set to 0 for no delay, only useful in dynamic-fps games to simulate GPU delay.
 )") DECLARE_KEY(delay_game_render_thread_us) BOOST_HANA_STRING(R"(

@@ -146,6 +146,39 @@ class ScreenAdjustmentUtil(private val context: Context, private val windowManag
         SettingsFile.saveSetting(BooleanSetting.SCREEN_SUPERSAMPLING, settings)
     }
 
+    /** The colour controls, in the order they are shown. */
+    val colorControlSettings = listOf(
+        IntSetting.COLOR_BRIGHTNESS,
+        IntSetting.COLOR_CONTRAST,
+        IntSetting.COLOR_SATURATION,
+        IntSetting.COLOR_GAMMA,
+        IntSetting.COLOR_WHITENESS,
+        IntSetting.COLOR_RED,
+        IntSetting.COLOR_GREEN,
+        IntSetting.COLOR_BLUE
+    )
+
+    /**
+     * Shows the next frames with these colour controls (each -100 to 100, 0 neutral), without
+     * storing them: that is for [saveColorControls].
+     */
+    fun changeColorControls(values: List<Int>) {
+        val settings = CitraSettings.activeSettings
+        colorControlSettings.forEachIndexed { index, setting ->
+            settings.setByCurrentState(setting, values[index])
+        }
+        // (Only these, as reloading all settings interrupts the sound)
+        NativeLibrary.setColorControls(
+            values[0], values[1], values[2], values[3],
+            values[4], values[5], values[6], values[7]
+        )
+    }
+
+    fun saveColorControls() {
+        val settings = CitraSettings.activeSettings
+        colorControlSettings.forEach { SettingsFile.saveSetting(it, settings) }
+    }
+
     fun toggleScreenUpright() {
         val uprightBoolean = CitraSettings.activeSettings.get(BooleanSetting.UPRIGHT_SCREEN)
         CitraSettings.activeSettings.setByCurrentState(

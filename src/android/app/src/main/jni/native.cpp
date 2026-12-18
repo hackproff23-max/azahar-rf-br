@@ -713,6 +713,23 @@ void Java_org_citra_citra_1emu_NativeLibrary_setScreenUpscaling([[maybe_unused]]
              supersampling != JNI_FALSE ? "on" : "off");
 }
 
+void Java_org_citra_citra_1emu_NativeLibrary_setColorControls(
+    [[maybe_unused]] JNIEnv* env, [[maybe_unused]] jobject obj, jint brightness, jint contrast,
+    jint saturation, jint gamma, jint whiteness, jint red, jint green, jint blue) {
+    Settings::values.color_brightness = brightness;
+    Settings::values.color_contrast = contrast;
+    Settings::values.color_saturation = saturation;
+    Settings::values.color_gamma = gamma;
+    Settings::values.color_whiteness = whiteness;
+    Settings::values.color_red = red;
+    Settings::values.color_green = green;
+    Settings::values.color_blue = blue;
+    LOG_INFO(Frontend,
+             "Colour controls set to brightness {}, contrast {}, saturation {}, gamma {}, "
+             "whiteness {}, red {}, green {}, blue {}",
+             brightness, contrast, saturation, gamma, whiteness, red, green, blue);
+}
+
 jboolean Java_org_citra_citra_1emu_NativeLibrary_areKeysAvailable([[maybe_unused]] JNIEnv* env,
                                                                   [[maybe_unused]] jobject obj) {
     HW::AES::InitKeys();

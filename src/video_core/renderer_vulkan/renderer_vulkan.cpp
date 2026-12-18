@@ -172,15 +172,20 @@ layout (push_constant, std140) uniform PostProcessingInfo {
     vec4 pp_screen_area;
     // Resolution: of the image the screen is in, and of one of its pixels
     vec4 i_resolution;
-    int pp_screen_id_l;
-    int pp_screen_id_r;
+    int pp_screen_id_l_packed;
+    int pp_screen_id_r_packed;
     float pp_output_rows;
-    int pp_reverse_interlaced;
+    int pp_reverse_interlaced_packed;
     float pp_edge_sharpness;
     float pp_output_columns;
     // Layer
     int layer;
 };
+
+// The low bits are the screen and the flag; the bytes above carry the colour controls
+#define pp_screen_id_l (pp_screen_id_l_packed & 3)
+#define pp_screen_id_r (pp_screen_id_r_packed & 3)
+#define pp_reverse_interlaced (pp_reverse_interlaced_packed & 1)
 
 // Resolution the screen is drawn at, and of one of its pixels
 #define o_resolution float4(pp_output_rows, pp_output_columns, \
@@ -1178,6 +1183,33 @@ void RendererVulkan::FillScreen(Common::Vec3<u8> color, const TextureInfo& textu
     });
 }
 
+namespace {
+
+/// Packs the colour controls into the spare bytes of the screen ids and the interlaced flag
+/// (see PresentUniformData), each as its value + 128 so that a draw made without packing
+/// (bytes of 0) reads as neutral in the shaders.
+void PackColorControls(PresentUniformData& info) {
+    const auto byte = [](s32 value) {
+        return static_cast<u32>(std::clamp(value, -100, 100) + 128);
+    };
+    info.screen_id_l = static_cast<int>(
+        (static_cast<u32>(info.screen_id_l) & 3u) |
+        (byte(Settings::values.color_brightness.GetValue()) << 8) |
+        (byte(Settings::values.color_contrast.GetValue()) << 16) |
+        (byte(Settings::values.color_saturation.GetValue()) << 24));
+    info.screen_id_r = static_cast<int>(
+        (static_cast<u32>(info.screen_id_r) & 3u) |
+        (byte(Settings::values.color_gamma.GetValue()) << 8) |
+        (byte(Settings::values.color_whiteness.GetValue()) << 16) |
+        (byte(Settings::values.color_red.GetValue()) << 24));
+    info.reverse_interlaced = static_cast<int>(
+        (static_cast<u32>(info.reverse_interlaced) & 1u) |
+        (byte(Settings::values.color_green.GetValue()) << 8) |
+        (byte(Settings::values.color_blue.GetValue()) << 16));
+}
+
+} // Anonymous namespace
+
 u32 RendererVulkan::PipelineFor(Settings::StereoRenderOption render_3d) const {
     switch (render_3d) {
     case Settings::StereoRenderOption::Anaglyph:
@@ -1381,6 +1413,7 @@ void RendererVulkan::DrawSingleScreen(u32 screen_id, float x, float y, float w, 
     draw_info.screen_id_l = screen_id;
     // (A post-processing shader's second layer is the same picture here)
     draw_info.screen_id_r = screen_id;
+    PackColorControls(draw_info);
 
     scheduler.Record([this, offset = offset, info = draw_info, frame = drawn_frame,
                       pipeline =
@@ -1456,6 +1489,7 @@ void RendererVulkan::DrawSingleScreenStereo(u32 screen_id_l, u32 screen_id_r, fl
     draw_info.output_columns = w * output_scale;
     draw_info.screen_id_l = screen_id_l;
     draw_info.screen_id_r = screen_id_r;
+    PackColorControls(draw_info);
     // (The part of its image the screen is, as ChoosePresentPipeline says it for one screen)
     draw_info.screen_area = Common::MakeVec(
         std::min(texcoords.top, texcoords.bottom), std::min(texcoords.left, texcoords.right),

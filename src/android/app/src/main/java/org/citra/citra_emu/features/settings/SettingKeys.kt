@@ -103,6 +103,14 @@ object SettingKeys {
     external fun screen_upscaling_bottom(): String
     external fun screen_supersampling(): String
     external fun output_resolution(): String
+    external fun color_brightness(): String
+    external fun color_contrast(): String
+    external fun color_saturation(): String
+    external fun color_gamma(): String
+    external fun color_whiteness(): String
+    external fun color_red(): String
+    external fun color_green(): String
+    external fun color_blue(): String
     external fun pp_shader_name(): String
     external fun anaglyph_shader_name(): String
     external fun shader_preset(): String

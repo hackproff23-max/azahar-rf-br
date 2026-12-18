@@ -122,6 +122,14 @@ void LogSettings() {
     log_setting("Renderer_ScreenUpscalingBottom", values.screen_upscaling_bottom.GetValue());
     log_setting("Renderer_ScreenSupersampling", values.screen_supersampling.GetValue());
     log_setting("Renderer_OutputResolution", values.output_resolution.GetValue());
+    log_setting("Renderer_ColorBrightness", values.color_brightness.GetValue());
+    log_setting("Renderer_ColorContrast", values.color_contrast.GetValue());
+    log_setting("Renderer_ColorSaturation", values.color_saturation.GetValue());
+    log_setting("Renderer_ColorGamma", values.color_gamma.GetValue());
+    log_setting("Renderer_ColorWhiteness", values.color_whiteness.GetValue());
+    log_setting("Renderer_ColorRedness", values.color_red.GetValue());
+    log_setting("Renderer_ColorGreenness", values.color_green.GetValue());
+    log_setting("Renderer_ColorBlueness", values.color_blue.GetValue());
     log_setting("Renderer_TextureFilter", GetTextureFilterName(values.texture_filter.GetValue()));
     log_setting("Renderer_TextureSampling",
                 GetTextureSamplingName(values.texture_sampling.GetValue()));
@@ -274,6 +282,14 @@ void RestoreGlobalState(bool is_powered_on) {
     values.screen_upscaling_bottom.SetGlobal(true);
     values.screen_supersampling.SetGlobal(true);
     values.output_resolution.SetGlobal(true);
+    values.color_brightness.SetGlobal(true);
+    values.color_contrast.SetGlobal(true);
+    values.color_saturation.SetGlobal(true);
+    values.color_gamma.SetGlobal(true);
+    values.color_whiteness.SetGlobal(true);
+    values.color_red.SetGlobal(true);
+    values.color_green.SetGlobal(true);
+    values.color_blue.SetGlobal(true);
     values.pp_shader_name.SetGlobal(true);
     values.anaglyph_shader_name.SetGlobal(true);
     values.shader_preset.SetGlobal(true);

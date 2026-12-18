@@ -283,6 +283,21 @@ object NativeLibrary {
     )
 
     /**
+     * Sets the colour controls of the picture shown, each -100 to 100 with 0 neutral, from
+     * the next frame on.
+     */
+    external fun setColorControls(
+        brightness: Int,
+        contrast: Int,
+        saturation: Int,
+        gamma: Int,
+        whiteness: Int,
+        red: Int,
+        green: Int,
+        blue: Int
+    )
+
+    /**
      * Opens Vulkan with the given driver in place of the system's, if there is one. With
      * [probeCustomDriver] that driver has to show that it works on this device first.
      * @return Whether the given driver was taken; the system's is used otherwise.

@@ -63,6 +63,7 @@ import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.R
 import org.citra.citra_emu.activities.EmulationActivity
 import org.citra.citra_emu.databinding.DialogCheckboxBinding
+import org.citra.citra_emu.databinding.DialogColorControlsBinding
 import org.citra.citra_emu.databinding.DialogScreenUpscalingBinding
 import org.citra.citra_emu.databinding.DialogSliderBinding
 import org.citra.citra_emu.databinding.FragmentEmulationBinding
@@ -365,6 +366,11 @@ class EmulationFragment :
 
                 R.id.menu_screen_upscaling -> {
                     showScreenUpscalingDialog()
+                    true
+                }
+
+                R.id.menu_color_controls -> {
+                    showColorControlsDialog()
                     true
                 }
 
@@ -1239,6 +1245,94 @@ class EmulationFragment :
             .setOnDismissListener {
                 if (changed) {
                     screenAdjustmentUtil.saveScreenUpscaling()
+                }
+            }
+            .create()
+            .apply {
+                window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+                window?.setGravity(Gravity.BOTTOM or Gravity.START)
+                show()
+            }
+    }
+
+    /**
+     * The colour controls, in a corner and without the menu or a dimmed picture, as what is
+     * chosen shows at once.
+     */
+    private fun showColorControlsDialog() {
+        val dialogBinding = DialogColorControlsBinding.inflate(layoutInflater)
+        var changed = false
+        val labels = listOf(
+            R.string.color_brightness,
+            R.string.color_contrast,
+            R.string.color_saturation,
+            R.string.color_gamma,
+            R.string.color_whiteness,
+            R.string.color_red,
+            R.string.color_green,
+            R.string.color_blue
+        )
+
+        dialogBinding.apply {
+            val sliders = listOf(
+                sliderBrightness,
+                sliderContrast,
+                sliderSaturation,
+                sliderGamma,
+                sliderWhiteness,
+                sliderRed,
+                sliderGreen,
+                sliderBlue
+            )
+            val texts = listOf(
+                textBrightness,
+                textContrast,
+                textSaturation,
+                textGamma,
+                textWhiteness,
+                textRed,
+                textGreen,
+                textBlue
+            )
+
+            fun update() {
+                sliders.forEachIndexed { index, slider ->
+                    texts[index].text = getString(
+                        R.string.color_control_value,
+                        getString(labels[index]),
+                        slider.value.toInt()
+                    )
+                }
+            }
+
+            fun applyChoice() {
+                changed = true
+                update()
+                screenAdjustmentUtil.changeColorControls(sliders.map { it.value.toInt() })
+            }
+
+            sliders.forEachIndexed { index, slider ->
+                slider.value = activeSettings
+                    .get(screenAdjustmentUtil.colorControlSettings[index])
+                    .toFloat()
+                    .coerceIn(-100f, 100f)
+                slider.addOnChangeListener { _, _, _ -> applyChoice() }
+            }
+            buttonReset.setOnClickListener {
+                sliders.forEach { it.value = 0f }
+                applyChoice()
+            }
+            update()
+        }
+
+        binding.drawerLayout.close()
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.color_controls)
+            .setView(dialogBinding.root)
+            .setPositiveButton(R.string.emulation_done, null)
+            .setOnDismissListener {
+                if (changed) {
+                    screenAdjustmentUtil.saveColorControls()
                 }
             }
             .create()

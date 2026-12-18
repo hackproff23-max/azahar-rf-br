@@ -249,6 +249,14 @@ void Config::ReadValues() {
     ReadSetting("Renderer", Settings::values.screen_upscaling_bottom);
     ReadSetting("Renderer", Settings::values.screen_supersampling);
     ReadSetting("Renderer", Settings::values.output_resolution);
+    ReadSetting("Renderer", Settings::values.color_brightness);
+    ReadSetting("Renderer", Settings::values.color_contrast);
+    ReadSetting("Renderer", Settings::values.color_saturation);
+    ReadSetting("Renderer", Settings::values.color_gamma);
+    ReadSetting("Renderer", Settings::values.color_whiteness);
+    ReadSetting("Renderer", Settings::values.color_red);
+    ReadSetting("Renderer", Settings::values.color_green);
+    ReadSetting("Renderer", Settings::values.color_blue);
     ReadSetting("Renderer", Settings::values.use_integer_scaling);
 
     ReadSetting("Renderer", Settings::values.bg_red);

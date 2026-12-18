@@ -726,6 +726,15 @@ struct Values {
     SwitchableSetting<bool> screen_supersampling{false, Keys::screen_supersampling};
     /// Percent of the display's lines and columns that are drawn, the display makes up the rest
     SwitchableSetting<u32, true> output_resolution{100, 30, 100, Keys::output_resolution};
+    /// Colour controls of the presented picture, -100 to 100, 0 neutral (Vulkan only)
+    SwitchableSetting<s32, true> color_brightness{0, -100, 100, Keys::color_brightness};
+    SwitchableSetting<s32, true> color_contrast{0, -100, 100, Keys::color_contrast};
+    SwitchableSetting<s32, true> color_saturation{0, -100, 100, Keys::color_saturation};
+    SwitchableSetting<s32, true> color_gamma{0, -100, 100, Keys::color_gamma};
+    SwitchableSetting<s32, true> color_whiteness{0, -100, 100, Keys::color_whiteness};
+    SwitchableSetting<s32, true> color_red{0, -100, 100, Keys::color_red};
+    SwitchableSetting<s32, true> color_green{0, -100, 100, Keys::color_green};
+    SwitchableSetting<s32, true> color_blue{0, -100, 100, Keys::color_blue};
     SwitchableSetting<std::string> pp_shader_name{"None (builtin)", Keys::pp_shader_name};
     SwitchableSetting<std::string> anaglyph_shader_name{"Dubois (builtin)",
                                                         Keys::anaglyph_shader_name};

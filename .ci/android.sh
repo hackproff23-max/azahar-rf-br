@@ -12,10 +12,8 @@ chmod +x ./gradlew
 
 if [[ "$TARGET" == "googleplay" ]]; then
     ./gradlew assembleGooglePlayRelease
-    ./gradlew bundleGooglePlayRelease
 else
     ./gradlew assembleVanillaRelease
-    ./gradlew bundleVanillaRelease
 fi
 
 ccache -s -v
