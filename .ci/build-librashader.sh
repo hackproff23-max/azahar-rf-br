@@ -33,13 +33,13 @@ LIBRASHADER_DIR="$(mktemp -d)/librashader"
 git clone https://github.com/SnowflakePowered/librashader.git "$LIBRASHADER_DIR"
 git -C "$LIBRASHADER_DIR" checkout "$LIBRASHADER_COMMIT"
 
-# Vulkan only: that is the renderer the Android app is built with
-cargo ndk -t arm64-v8a --platform 29 build \
-    --manifest-path "$LIBRASHADER_DIR/Cargo.toml" \
+# Vulkan only: that is the renderer the Android app is built with.
+# (cargo-ndk looks for Cargo.toml in the current directory, --manifest-path is not enough)
+(cd "$LIBRASHADER_DIR" && cargo ndk -t arm64-v8a --platform 29 build \
     --release \
     --package librashader-capi \
     --no-default-features \
-    --features runtime-vulkan
+    --features runtime-vulkan)
 
 BUILT_SO="$(find "$LIBRASHADER_DIR/target/aarch64-linux-android/release" \
     -maxdepth 1 -name 'liblibrashader*.so' | head -n 1)"
