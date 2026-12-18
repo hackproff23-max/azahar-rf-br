@@ -433,4 +433,6 @@ android.applicationVariants.configureEach {
         }
     }
     tasks.named("bundle$capitalizedName").configure { finalizedBy(copyTask) }
+    tasks.named("assemble$capitalizedName").configure { finalizedBy(copyTask) }
 }
+
