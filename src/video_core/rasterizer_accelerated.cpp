@@ -6,6 +6,7 @@
 #include <cstring>
 #include "common/alignment.h"
 #include "common/math_util.h"
+#include "common/settings.h"
 #include "common/trace_markers.h"
 #include "core/memory.h"
 #include "video_core/pica/pica_core.h"
@@ -262,6 +263,14 @@ void RasterizerAccelerated::SyncDrawUniforms() {
     if (const Common::Vec4f scales{wide.x, wide.y, wide.flat, 0.f}; scales != vs_data.wide) {
         vs_data.wide = scales;
         vs_data_dirty = true;
+    }
+
+    // How much of the light of lit models (characters) is kept, from the in-game control
+    if (const f32 scale =
+            static_cast<f32>(Settings::values.character_light.GetValue()) / 100.f;
+        scale != fs_data.character_light.x) {
+        fs_data.character_light = Common::Vec4f{scale, scale, scale, scale};
+        fs_data_dirty = true;
     }
 
     // The register that contains the flip bit also contains the framebuffer dimentions

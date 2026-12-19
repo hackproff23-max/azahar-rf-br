@@ -111,6 +111,7 @@ object SettingKeys {
     external fun color_red(): String
     external fun color_green(): String
     external fun color_blue(): String
+    external fun character_light(): String
     external fun pp_shader_name(): String
     external fun anaglyph_shader_name(): String
     external fun shader_preset(): String

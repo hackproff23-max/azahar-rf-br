@@ -26,7 +26,7 @@ FragmentModule::FragmentModule(const FSConfig& config_, const Profile& profile_,
       use_fragment_shader_barycentric{profile.has_fragment_shader_barycentric &&
                                       config.lighting.enable},
       use_tangent_basis{!profile.has_geometry_shader && !profile.has_fragment_shader_barycentric},
-      half_combiners{false /*TESTE_FP32*/}, light_blocks{false /*TESTE_BLOCOS*/} {
+      half_combiners{half_combiners_}, light_blocks{light_blocks_} {
     config.ApplyProfile(profile_);
     DefineArithmeticTypes();
     DefineUniformStructs();
@@ -830,6 +830,12 @@ void FragmentModule::WriteLighting() {
     const Id zero_vec{ConstF32(0.f, 0.f, 0.f, 0.f)};
     const Id one_vec{ConstF32(1.f, 1.f, 1.f, 1.f)};
     diffuse_sum = OpFAdd(vec_ids.Get(4), diffuse_sum, lighting_global_ambient_rgba);
+    // The light of lit models (characters) kept, from the in-game control
+    const Id character_light{GetShaderDataMember(f32_id, ConstS32(31), ConstU32(0u))};
+    diffuse_sum = OpFMul(vec_ids.Get(4), diffuse_sum,
+                         OpCompositeConstruct(vec_ids.Get(4), character_light,
+                                              character_light, character_light,
+                                              ConstF32(1.f)));
     primary_fragment_color = OpFClamp(vec_ids.Get(4), diffuse_sum, zero_vec, one_vec);
     secondary_fragment_color = OpFClamp(vec_ids.Get(4), specular_sum, zero_vec, one_vec);
 }
@@ -2001,14 +2007,14 @@ void FragmentModule::DefineUniformStructs() {
         i32_id, i32_id, i32_id, i32_id, i32_id, f32_id, i32_id, lighting_lut_array_id,
         vec_ids.Get(3), vec_ids.Get(2), vec_ids.Get(2), vec_ids.Get(2), vec_ids.Get(3),
         light_src_array_id, const_color_array_id, vec_ids.Get(4), vec_ids.Get(3),
-        border_color_array_id, vec_ids.Get(4), border_color_array_id)};
+        border_color_array_id, vec_ids.Get(4), border_color_array_id, vec_ids.Get(4))};
 
     constexpr std::array light_src_offsets{0u, 16u, 32u, 48u, 64u, 76u, 80u, 92u, 96u};
     // The last member is tex_size, an array of the shape of the border colours
     constexpr std::array shader_data_offsets{0u,   4u,    8u,    12u,   16u,   20u,   24u,  28u,
                                              32u,  36u,   40u,   44u,   48u,   52u,   56u,  60u,
                                              64u,  68u,   80u,   176u,  192u,  200u,  208u, 224u,
-                                             240u, 1136u, 1232u, 1248u, 1264u, 1312u, 1328u};
+                                             240u, 1136u, 1232u, 1248u, 1264u, 1312u, 1328u, 1376u};
 
     Decorate(lighting_lut_array_id, spv::Decoration::ArrayStride, 16u);
     Decorate(light_src_array_id, spv::Decoration::ArrayStride, 112u);

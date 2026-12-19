@@ -257,6 +257,7 @@ void Config::ReadValues() {
     ReadSetting("Renderer", Settings::values.color_red);
     ReadSetting("Renderer", Settings::values.color_green);
     ReadSetting("Renderer", Settings::values.color_blue);
+    ReadSetting("Renderer", Settings::values.character_light);
     ReadSetting("Renderer", Settings::values.use_integer_scaling);
 
     ReadSetting("Renderer", Settings::values.bg_red);

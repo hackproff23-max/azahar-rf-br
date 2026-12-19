@@ -7,6 +7,7 @@ package org.citra.citra_emu.display
 import android.content.Context
 import android.os.Build
 import android.view.WindowManager
+import org.citra.citra_emu.NativeCharacterLight
 import org.citra.citra_emu.NativeLibrary
 import org.citra.citra_emu.R
 import org.citra.citra_emu.features.settings.model.BooleanSetting
@@ -177,6 +178,16 @@ class ScreenAdjustmentUtil(private val context: Context, private val windowManag
     fun saveColorControls() {
         val settings = CitraSettings.activeSettings
         colorControlSettings.forEach { SettingsFile.saveSetting(it, settings) }
+        SettingsFile.saveSetting(IntSetting.CHARACTER_LIGHT, settings)
+    }
+
+    /**
+     * Shows the next frames with this share of the light of lit models (characters), 20 to
+     * 100, without storing it: that is for [saveColorControls].
+     */
+    fun changeCharacterLight(value: Int) {
+        CitraSettings.activeSettings.setByCurrentState(IntSetting.CHARACTER_LIGHT, value)
+        NativeCharacterLight.setValue(value)
     }
 
     fun toggleScreenUpright() {

@@ -1318,8 +1318,27 @@ class EmulationFragment :
                     .coerceIn(-100f, 100f)
                 slider.addOnChangeListener { _, _, _ -> applyChoice() }
             }
+            sliderCharacterLight.value = activeSettings
+                .get(IntSetting.CHARACTER_LIGHT)
+                .toFloat()
+                .coerceIn(20f, 100f)
+            textCharacterLight.text = getString(
+                R.string.character_light_value,
+                getString(R.string.character_light),
+                sliderCharacterLight.value.toInt()
+            )
+            sliderCharacterLight.addOnChangeListener { _, newValue, _ ->
+                changed = true
+                textCharacterLight.text = getString(
+                    R.string.character_light_value,
+                    getString(R.string.character_light),
+                    newValue.toInt()
+                )
+                screenAdjustmentUtil.changeCharacterLight(newValue.toInt())
+            }
             buttonReset.setOnClickListener {
                 sliders.forEach { it.value = 0f }
+                sliderCharacterLight.value = 100f
                 applyChoice()
             }
             update()

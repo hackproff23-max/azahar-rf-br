@@ -70,9 +70,12 @@ struct FSUniformData {
     /// and for looking up a shadow map, and one divided by them in z and w.
     /// Vulkan with generated SPIR-V only; the GLSL shaders ask the texture and do not declare it.
     alignas(16) Common::Vec4f tex_size[3];
+    /// x: how much of the light of lit models (characters) is kept, one where nothing is to
+    /// change (Settings::values.character_light). A vec4 again at the end of the block.
+    alignas(16) Common::Vec4f character_light{1.f, 1.f, 1.f, 1.f};
 };
 
-static_assert(sizeof(FSUniformData) == 0x560,
+static_assert(sizeof(FSUniformData) == 0x570,
               "The size of the UniformData does not match the structure in the shader");
 static_assert(sizeof(FSUniformData) < 16384,
               "UniformData structure must be less than 16kb as per the OpenGL spec");

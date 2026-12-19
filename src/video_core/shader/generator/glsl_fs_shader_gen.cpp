@@ -103,6 +103,8 @@ layout (binding = 2, std140) uniform fs_data {
     vec3 tex_lod_bias;
     vec4 tex_border_color[3];
     vec4 blend_color;
+    vec4 tex_size[3];
+    vec4 character_light;
 };
 )";
 
@@ -906,7 +908,7 @@ void FragmentModule::WriteLighting() {
 
     // Sum final lighting result
     out += "diffuse_sum.rgb += lighting_global_ambient;\n"
-           "primary_fragment_color = clamp(diffuse_sum, vec4(0.0), vec4(1.0));\n"
+           "primary_fragment_color = clamp(vec4(diffuse_sum.rgb * character_light.x, diffuse_sum.a), vec4(0.0), vec4(1.0));\n"
            "secondary_fragment_color = clamp(specular_sum, vec4(0.0), vec4(1.0));\n";
 }
 

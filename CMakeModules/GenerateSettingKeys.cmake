@@ -123,6 +123,7 @@ foreach(KEY IN ITEMS
     "color_red"
     "color_green"
     "color_blue"
+    "character_light"
     "pp_shader_name"
     "anaglyph_shader_name"
     "shader_preset"
