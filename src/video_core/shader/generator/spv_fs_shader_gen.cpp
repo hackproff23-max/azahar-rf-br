@@ -26,7 +26,7 @@ FragmentModule::FragmentModule(const FSConfig& config_, const Profile& profile_,
       use_fragment_shader_barycentric{profile.has_fragment_shader_barycentric &&
                                       config.lighting.enable},
       use_tangent_basis{!profile.has_geometry_shader && !profile.has_fragment_shader_barycentric},
-      half_combiners{half_combiners_}, light_blocks{light_blocks_} {
+      half_combiners{false /*TESTE_FP32*/}, light_blocks{false /*TESTE_BLOCOS*/} {
     config.ApplyProfile(profile_);
     DefineArithmeticTypes();
     DefineUniformStructs();
