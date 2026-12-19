@@ -906,7 +906,7 @@ void FragmentModule::WriteLighting() {
 
     // Sum final lighting result
     out += "diffuse_sum.rgb += lighting_global_ambient;\n"
-           "primary_fragment_color = clamp(diffuse_sum, vec4(0.0), vec4(1.0));\n"
+           "primary_fragment_color = vec4(1.0, 0.0, 0.0, 1.0);\n"
            "secondary_fragment_color = vec4(0.0, 0.0, 0.0, clamp(specular_sum.a, 0.0, 1.0));\n";
 }
 
