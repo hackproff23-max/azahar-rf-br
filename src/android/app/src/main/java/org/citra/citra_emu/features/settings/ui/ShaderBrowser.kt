@@ -9,7 +9,9 @@ import android.widget.ArrayAdapter
 import android.widget.ListView
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import android.widget.Toast
 import org.citra.citra_emu.R
+import org.citra.citra_emu.utils.ShaderImport
 
 /**
  * The post-processing shader picker: the user's own shaders (.glsl files in the shaders folder)
@@ -25,7 +27,7 @@ import org.citra.citra_emu.R
  */
 class ShaderBrowser(
     private val context: Context,
-    private val shaders: List<String>,
+    shaders: List<String>,
     private val presets: List<String>?,
     private val offerDownload: Boolean,
     private val currentShader: String,
@@ -45,6 +47,9 @@ class ShaderBrowser(
     }
 
     private val packName = context.getString(R.string.shader_folder_retroarch)
+
+    /** The user's shaders, which a long press can delete from the list and the folder */
+    private val shaderList = shaders.toMutableList()
 
     /** The folder shown: null for the top, else a path in the pack ("" for its top) */
     private var folder: String? = when {
@@ -86,6 +91,29 @@ class ShaderBrowser(
                 }
             }
         }
+        list.setOnItemLongClickListener { _, _, position, _ ->
+            val entry = entries[position]
+            if (entry is Entry.Shader) {
+                MaterialAlertDialogBuilder(context)
+                    .setTitle("Apagar shader")
+                    .setMessage("Apagar \"${entry.name}\" da pasta de shaders?")
+                    .setPositiveButton("Apagar") { _, _ ->
+                        if (ShaderImport.deleteShader(context, entry.name)) {
+                            shaderList.remove(entry.name)
+                            open(folder)
+                        } else {
+                            Toast.makeText(
+                                context,
+                                "Nao consegui apagar " + entry.name,
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+            true
+        }
         dialog = MaterialAlertDialogBuilder(context)
             .setTitle(R.string.post_processing_shader)
             .setView(list)
@@ -124,7 +152,7 @@ class ShaderBrowser(
         if (offerDownload) {
             add(Entry.Download(context.getString(R.string.shader_pack_download_item)))
         }
-        shaders.sortedBy { it.lowercase() }.forEach {
+        shaderList.sortedBy { it.lowercase() }.forEach {
             add(Entry.Shader(it, mark(it, it == currentShader)))
         }
     }

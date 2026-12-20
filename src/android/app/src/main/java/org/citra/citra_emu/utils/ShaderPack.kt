@@ -118,7 +118,16 @@ object ShaderPack {
     fun presets(): List<String> {
         val index = File(folder, INDEX)
         if (index.isFile) {
-            return index.readLines().filter { it.isNotBlank() }
+            val listed = index.readLines().filter { it.isNotBlank() }
+            // (A preset that was deleted from the folder is no longer listed)
+            val existing = listed.filter { File(folder, it).isFile }
+            if (existing.size != listed.size) {
+                try {
+                    index.writeText(existing.joinToString("\n"))
+                } catch (_: IOException) {
+                }
+            }
+            return existing
         }
         val root = folder
         val found = root.walkTopDown()

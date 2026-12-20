@@ -59,6 +59,29 @@ object ShaderImport {
         return context.getString(R.string.shader_import_done, name)
     }
 
+    /** Deletes the .glsl shader called [name] from the shaders folder; whether it is gone. */
+    fun deleteShader(context: Context, name: String): Boolean {
+        val root = DirectoryInitialization.userRootRawDir()
+        if (root != null) {
+            val files = File(root, "shaders").listFiles { f ->
+                f.isFile && f.name.endsWith(".glsl", ignoreCase = true) &&
+                    f.name.dropLast(5) == name
+            }.orEmpty()
+            return files.isNotEmpty() && files.all { it.delete() }
+        }
+        val userPath = DirectoryInitialization.userPath
+        if (userPath.isNullOrEmpty()) {
+            return false
+        }
+        val tree = DocumentFile.fromTreeUri(context, Uri.parse(userPath)) ?: return false
+        val folder = tree.findFile("shaders")?.takeIf { it.isDirectory } ?: return false
+        val files = folder.listFiles().filter {
+            val n = it.name.orEmpty()
+            it.isFile && n.endsWith(".glsl", ignoreCase = true) && n.dropLast(5) == name
+        }
+        return files.isNotEmpty() && files.all { it.delete() }
+    }
+
     private fun displayName(context: Context, uri: Uri): String {
         var name: String? = null
         context.contentResolver.query(
