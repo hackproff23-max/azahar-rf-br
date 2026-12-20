@@ -1125,6 +1125,11 @@ class SettingsFragmentPresenter(
             withContext(Dispatchers.Main) {
                 dialog.dismiss()
                 result.onSuccess {
+                    Toast.makeText(
+                        activity,
+                        "Pacote salvo em " + ShaderPack.folder.path,
+                        Toast.LENGTH_LONG
+                    ).show()
                     fragmentView.loadSettingsList()
                     then?.invoke()
                 }

@@ -53,7 +53,11 @@ object ShaderPack {
         get() = File(folder, IMPORTED)
 
     val isDownloaded: Boolean
-        get() = folder.isDirectory && folder.list().orEmpty().any { it != IMPORTED }
+        get() = hasPack(folder)
+
+    /** The pack is there when it has a folder of its own (crt, handheld, ...): the index does not count */
+    private fun hasPack(dir: File): Boolean =
+        dir.listFiles().orEmpty().any { it.isDirectory && it.name != IMPORTED }
 
     /**
      * Makes the "pos-processamento" folder of the Azahar folder (where raw file access reaches
@@ -70,7 +74,7 @@ object ShaderPack {
             val target = folder
             val old = oldFolder
             if (old.isDirectory && !old.list().isNullOrEmpty() &&
-                target.list().orEmpty().none { it != IMPORTED }
+                !hasPack(target)
             ) {
                 val kept = File(target, IMPORTED)
                 val staging = File(base, "slang.moving")
@@ -117,7 +121,7 @@ object ShaderPack {
      */
     fun presets(): List<String> {
         val index = File(folder, INDEX)
-        if (index.isFile) {
+        if (index.isFile && index.length() > 0) {
             val listed = index.readLines().filter { it.isNotBlank() }
             // (A preset that was deleted from the folder is no longer listed)
             val existing = listed.filter { File(folder, it).isFile }
@@ -135,9 +139,11 @@ object ShaderPack {
             .map { it.relativeTo(root).invariantSeparatorsPath }
             .sortedBy { it.lowercase() }
             .toList()
-        try {
-            index.writeText(found.joinToString("\n"))
-        } catch (_: IOException) {
+        if (found.isNotEmpty()) {
+            try {
+                index.writeText(found.joinToString("\n"))
+            } catch (_: IOException) {
+            }
         }
         return found
     }
