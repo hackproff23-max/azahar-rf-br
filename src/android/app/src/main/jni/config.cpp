@@ -258,6 +258,7 @@ void Config::ReadValues() {
     ReadSetting("Renderer", Settings::values.color_green);
     ReadSetting("Renderer", Settings::values.color_blue);
     ReadSetting("Renderer", Settings::values.color_exposure);
+    ReadSetting("Renderer", Settings::values.color_whites);
     ReadSetting("Renderer", Settings::values.color_lcd);
     ReadSetting("Renderer", Settings::values.character_light);
     ReadSetting("Renderer", Settings::values.ui_light);

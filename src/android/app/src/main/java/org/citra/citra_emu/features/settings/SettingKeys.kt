@@ -112,6 +112,7 @@ object SettingKeys {
     external fun color_green(): String
     external fun color_blue(): String
     external fun color_exposure(): String
+    external fun color_whites(): String
     external fun color_lcd(): String
     external fun character_light(): String
     external fun ui_light(): String

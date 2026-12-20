@@ -737,6 +737,8 @@ struct Values {
     SwitchableSetting<s32, true> color_blue{0, -100, 100, Keys::color_blue};
     /// Exposure, in stops of light, -100 to 100, 0 neutral (Vulkan only)
     SwitchableSetting<s32, true> color_exposure{0, -100, 100, Keys::color_exposure};
+    /// Brings up (above 0) or dims (below 0) only what is white or close to it, -100 to 100
+    SwitchableSetting<s32, true> color_whites{0, -100, 100, Keys::color_whites};
     /// Strength of the LCD grid drawn over the console's pixels, 0 (off) to 10 (Vulkan only)
     SwitchableSetting<s32, true> color_lcd{0, 0, 10, Keys::color_lcd};
     /// Percent of the light that lit models (characters) keep, 100 neutral (Vulkan only)

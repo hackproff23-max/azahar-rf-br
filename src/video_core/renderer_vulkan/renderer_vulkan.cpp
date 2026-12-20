@@ -1193,6 +1193,9 @@ void PackColorControls(PresentUniformData& info) {
     const auto byte = [](s32 value) {
         return static_cast<u32>(std::clamp(value, -100, 100) + 128);
     };
+    // The whites: -100 to 100 as 1 to 127 (7 bits, 64 for none; 0 is a draw made without packing)
+    const u32 whites = static_cast<u32>(
+        std::clamp(Settings::values.color_whites.GetValue(), -100, 100) * 63 / 100 + 64);
     info.screen_id_l = static_cast<int>(
         (static_cast<u32>(info.screen_id_l) & 3u) |
         (byte(Settings::values.color_brightness.GetValue()) << 8) |
@@ -1208,7 +1211,8 @@ void PackColorControls(PresentUniformData& info) {
         (static_cast<u32>(info.reverse_interlaced) & 1u) |
         (byte(Settings::values.color_green.GetValue()) << 8) |
         (byte(Settings::values.color_blue.GetValue()) << 16) |
-        (byte(Settings::values.color_exposure.GetValue()) << 24));
+        (byte(Settings::values.color_exposure.GetValue()) << 24) |
+        (whites << 1));
 }
 
 } // Anonymous namespace

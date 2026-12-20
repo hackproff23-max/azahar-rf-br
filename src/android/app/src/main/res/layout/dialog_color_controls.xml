@@ -157,6 +157,22 @@
             android:valueTo="100" />
 
         <TextView
+            android:id="@+id/text_whites"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_med"
+            tools:text="whites: +0" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/slider_whites"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/color_whites"
+            android:stepSize="1"
+            android:valueFrom="-100"
+            android:valueTo="100" />
+
+        <TextView
             android:id="@+id/text_lcd"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

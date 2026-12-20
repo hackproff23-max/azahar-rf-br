@@ -131,6 +131,7 @@ void LogSettings() {
     log_setting("Renderer_ColorGreenness", values.color_green.GetValue());
     log_setting("Renderer_ColorBlueness", values.color_blue.GetValue());
     log_setting("Renderer_ColorExposure", values.color_exposure.GetValue());
+    log_setting("Renderer_ColorWhites", values.color_whites.GetValue());
     log_setting("Renderer_ColorLcd", values.color_lcd.GetValue());
     log_setting("Renderer_CharacterLight", values.character_light.GetValue());
     log_setting("Renderer_UiLight", values.ui_light.GetValue());
@@ -295,6 +296,7 @@ void RestoreGlobalState(bool is_powered_on) {
     values.color_green.SetGlobal(true);
     values.color_blue.SetGlobal(true);
     values.color_exposure.SetGlobal(true);
+    values.color_whites.SetGlobal(true);
     values.color_lcd.SetGlobal(true);
     values.character_light.SetGlobal(true);
     values.ui_light.SetGlobal(true);

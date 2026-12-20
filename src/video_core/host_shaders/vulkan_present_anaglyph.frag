@@ -32,7 +32,8 @@ layout (push_constant, std140) uniform DrawInfo {
 
 // The colour controls ride in the spare bytes of the screen ids and the interlaced flag
 // (see PresentUniformData), each as its value + 128; a byte of 0 is neutral. The exposure is in
-// the top byte of the interlaced flag, the LCD grid (0 to 10) in bits 2 to 5 of screen_id_r.
+// the top byte of the interlaced flag, the LCD grid (0 to 10) in bits 2 to 5 of screen_id_r,
+// the control of the whites (7 bits, value + 64, in 63ths) in bits 1 to 7 of the interlaced flag.
 float ColorControl(int packed, int shift) {
     int packed_byte = (packed >> shift) & 255;
     return packed_byte == 0 ? 0.0 : float(packed_byte - 128) / 100.0;
@@ -72,9 +73,11 @@ vec3 ApplyColorControls(vec3 c) {
     float blue = ColorControl(reverse_interlaced, 16);
     float exposure = ColorControl(reverse_interlaced, 24);
     float lcd = float((screen_id_r >> 2) & 15) / 10.0;
+    int whites_field = (reverse_interlaced >> 1) & 127;
+    float whites = whites_field == 0 ? 0.0 : float(whites_field - 64) / 63.0;
     if (brightness == 0.0 && contrast == 0.0 && saturation == 0.0 && gamma == 0.0 &&
         whiteness == 0.0 && red == 0.0 && green == 0.0 && blue == 0.0 && exposure == 0.0 &&
-        lcd == 0.0) {
+        whites == 0.0 && lcd == 0.0) {
         return c;
     }
     if (exposure != 0.0) {
@@ -89,6 +92,13 @@ vec3 ApplyColorControls(vec3 c) {
     c = mix(vec3(luma), c, 1.0 + saturation);
     c = pow(clamp(c, 0.0, 1.0), vec3(exp2(-gamma)));
     c = whiteness > 0.0 ? mix(c, vec3(1.0), whiteness * 0.8) : c * (1.0 + whiteness * 0.8);
+    if (whites != 0.0) {
+        // Only what is white or close to it: a colour with any channel low is left alone.
+        // Above 0 the whites are brought up to pure white, below 0 they are dimmed.
+        float near_white = smoothstep(0.6, 0.95, min(c.r, min(c.g, c.b)));
+        c = whites > 0.0 ? mix(c, vec3(1.0), whites * near_white)
+                         : c * (1.0 + 0.7 * whites * near_white);
+    }
     if (lcd > 0.0) {
         c = ApplyLcdGrid(c, lcd);
     }

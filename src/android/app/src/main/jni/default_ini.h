@@ -295,6 +295,9 @@ static const char* android_config_default_file_content = (BOOST_HANA_STRING(R"(
 # Exposure, in stops of light (Vulkan only)
 # -100 - 100: 0 (default) is neutral
 )") DECLARE_KEY(color_exposure) BOOST_HANA_STRING(R"(
+# Only the whites (white and colours close to it), brought up or dimmed (Vulkan only)
+# -100 - 100: 0 (default) is neutral
+)") DECLARE_KEY(color_whites) BOOST_HANA_STRING(R"(
 # LCD grid drawn over the console's own pixels (Vulkan only)
 # 0 (default): Off, up to 10: Strongest
 )") DECLARE_KEY(color_lcd) BOOST_HANA_STRING(R"(

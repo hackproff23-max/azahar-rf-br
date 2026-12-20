@@ -716,7 +716,7 @@ void Java_org_citra_citra_1emu_NativeLibrary_setScreenUpscaling([[maybe_unused]]
 void Java_org_citra_citra_1emu_NativeLibrary_setColorControls(
     [[maybe_unused]] JNIEnv* env, [[maybe_unused]] jobject obj, jint brightness, jint contrast,
     jint saturation, jint gamma, jint whiteness, jint red, jint green, jint blue, jint exposure,
-    jint lcd) {
+    jint whites, jint lcd) {
     Settings::values.color_brightness = brightness;
     Settings::values.color_contrast = contrast;
     Settings::values.color_saturation = saturation;
@@ -726,11 +726,13 @@ void Java_org_citra_citra_1emu_NativeLibrary_setColorControls(
     Settings::values.color_green = green;
     Settings::values.color_blue = blue;
     Settings::values.color_exposure = exposure;
+    Settings::values.color_whites = whites;
     Settings::values.color_lcd = lcd;
     LOG_INFO(Frontend,
              "Colour controls set to brightness {}, contrast {}, saturation {}, gamma {}, "
-             "whiteness {}, red {}, green {}, blue {}, exposure {}, lcd {}",
-             brightness, contrast, saturation, gamma, whiteness, red, green, blue, exposure, lcd);
+             "whiteness {}, red {}, green {}, blue {}, exposure {}, whites {}, lcd {}",
+             brightness, contrast, saturation, gamma, whiteness, red, green, blue, exposure,
+             whites, lcd);
 }
 
 void Java_org_citra_citra_1emu_NativeCharacterLight_setValue([[maybe_unused]] JNIEnv* env,

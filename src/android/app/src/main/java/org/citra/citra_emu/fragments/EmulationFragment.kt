@@ -1272,6 +1272,7 @@ class EmulationFragment :
             R.string.color_green,
             R.string.color_blue,
             R.string.color_exposure,
+            R.string.color_whites,
             R.string.color_lcd
         )
 
@@ -1286,6 +1287,7 @@ class EmulationFragment :
                 sliderGreen,
                 sliderBlue,
                 sliderExposure,
+                sliderWhites,
                 sliderLcd
             )
             val texts = listOf(
@@ -1298,6 +1300,7 @@ class EmulationFragment :
                 textGreen,
                 textBlue,
                 textExposure,
+                textWhites,
                 textLcd
             )
 

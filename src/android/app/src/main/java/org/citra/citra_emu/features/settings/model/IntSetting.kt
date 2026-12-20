@@ -107,6 +107,7 @@ enum class IntSetting(
     COLOR_GREEN(SettingKeys.color_green(), CitraSettings.SECTION_RENDERER, 0),
     COLOR_BLUE(SettingKeys.color_blue(), CitraSettings.SECTION_RENDERER, 0),
     COLOR_EXPOSURE(SettingKeys.color_exposure(), CitraSettings.SECTION_RENDERER, 0),
+    COLOR_WHITES(SettingKeys.color_whites(), CitraSettings.SECTION_RENDERER, 0),
     COLOR_LCD(SettingKeys.color_lcd(), CitraSettings.SECTION_RENDERER, 0),
     CHARACTER_LIGHT(SettingKeys.character_light(), CitraSettings.SECTION_RENDERER, 100),
     UI_LIGHT(SettingKeys.ui_light(), CitraSettings.SECTION_RENDERER, 100),

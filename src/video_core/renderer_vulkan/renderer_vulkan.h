@@ -84,7 +84,8 @@ struct PresentUniformData {
     int screen_id_r = 0;
     /// The pixels of the frame the screen is drawn on, along its 240 and along its length
     float output_rows = 0.0f;
-    // The low bit is the flag; the bytes above it carry greenness, blueness and the exposure
+    // The low bit is the flag; bits 1 to 7 carry the control of the whites, the bytes above
+    // greenness, blueness and the exposure
     int reverse_interlaced = 0;
     /// Of the upscalers, from 0 to 2
     float edge_sharpness = 0.0f;

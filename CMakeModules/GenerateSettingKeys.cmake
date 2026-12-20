@@ -124,6 +124,7 @@ foreach(KEY IN ITEMS
     "color_green"
     "color_blue"
     "color_exposure"
+    "color_whites"
     "color_lcd"
     "character_light"
     "ui_light"

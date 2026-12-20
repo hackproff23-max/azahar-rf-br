@@ -1398,6 +1398,20 @@ class SettingsFragmentPresenter(
             add(
                 SliderSetting(
                     editingSettings,
+                    IntSetting.COLOR_WHITES,
+                    R.string.color_whites,
+                    R.string.color_whites_description,
+                    -100,
+                    100,
+                    "",
+                    IntSetting.COLOR_WHITES.key,
+                    IntSetting.COLOR_WHITES.defaultValue.toFloat(),
+                    0
+                )
+            )
+            add(
+                SliderSetting(
+                    editingSettings,
                     IntSetting.COLOR_LCD,
                     R.string.color_lcd,
                     R.string.color_lcd_description,

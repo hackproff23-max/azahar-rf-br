@@ -296,6 +296,7 @@ object NativeLibrary {
         green: Int,
         blue: Int,
         exposure: Int,
+        whites: Int,
         lcd: Int
     )
 

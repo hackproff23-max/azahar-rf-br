@@ -1088,6 +1088,8 @@
     <string name="color_green">Verdidão</string>
     <string name="color_blue">Azulão</string>
     <string name="color_exposure">Exposição</string>
+    <string name="color_whites">Brancos</string>
+    <string name="color_whites_description">Muda só o que é branco ou quase branco, sem mexer no resto da imagem. Acima de 0 realça os brancos, abaixo de 0 escurece. Somente Vulkan.</string>
     <string name="color_lcd">Grade LCD</string>
     <string name="color_lcd_description">Desenha os pixels do próprio console como uma grade de LCD. 0 desliga, 10 é o mais forte. Somente Vulkan.</string>
     <string name="color_lcd_value">%1$s: %2$d</string>
