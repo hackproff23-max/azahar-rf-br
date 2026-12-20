@@ -1187,7 +1187,8 @@ namespace {
 
 /// Packs the colour controls into the spare bytes of the screen ids and the interlaced flag
 /// (see PresentUniformData), each as its value + 128 so that a draw made without packing
-/// (bytes of 0) reads as neutral in the shaders.
+/// (bytes of 0) reads as neutral in the shaders. The LCD grid (0 to 10, 0 for none) is in bits 2
+/// to 5 of screen_id_r, which the screen (bits 0 and 1) leaves free.
 void PackColorControls(PresentUniformData& info) {
     const auto byte = [](s32 value) {
         return static_cast<u32>(std::clamp(value, -100, 100) + 128);
@@ -1199,13 +1200,15 @@ void PackColorControls(PresentUniformData& info) {
         (byte(Settings::values.color_saturation.GetValue()) << 24));
     info.screen_id_r = static_cast<int>(
         (static_cast<u32>(info.screen_id_r) & 3u) |
+        (static_cast<u32>(std::clamp(Settings::values.color_lcd.GetValue(), 0, 10)) << 2) |
         (byte(Settings::values.color_gamma.GetValue()) << 8) |
         (byte(Settings::values.color_whiteness.GetValue()) << 16) |
         (byte(Settings::values.color_red.GetValue()) << 24));
     info.reverse_interlaced = static_cast<int>(
         (static_cast<u32>(info.reverse_interlaced) & 1u) |
         (byte(Settings::values.color_green.GetValue()) << 8) |
-        (byte(Settings::values.color_blue.GetValue()) << 16));
+        (byte(Settings::values.color_blue.GetValue()) << 16) |
+        (byte(Settings::values.color_exposure.GetValue()) << 24));
 }
 
 } // Anonymous namespace

@@ -79,11 +79,12 @@ struct PresentUniformData {
     // (brightness, contrast, saturation), each value + 128, as the push constants have no
     // room to spare (124 of the 128 bytes every Vulkan device gives)
     int screen_id_l = 0;
-    // Likewise: gamma, whiteness, redness above the screen
+    // Likewise: gamma, whiteness, redness above the screen; and the LCD grid, 0 to 10, as it is,
+    // in bits 2 to 5 between them
     int screen_id_r = 0;
     /// The pixels of the frame the screen is drawn on, along its 240 and along its length
     float output_rows = 0.0f;
-    // The low bit is the flag; the bytes above it carry greenness and blueness
+    // The low bit is the flag; the bytes above it carry greenness, blueness and the exposure
     int reverse_interlaced = 0;
     /// Of the upscalers, from 0 to 2
     float edge_sharpness = 0.0f;

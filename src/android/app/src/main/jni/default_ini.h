@@ -292,6 +292,12 @@ static const char* android_config_default_file_content = (BOOST_HANA_STRING(R"(
 )") DECLARE_KEY(color_red) BOOST_HANA_STRING(R"(
 )") DECLARE_KEY(color_green) BOOST_HANA_STRING(R"(
 )") DECLARE_KEY(color_blue) BOOST_HANA_STRING(R"(
+# Exposure, in stops of light (Vulkan only)
+# -100 - 100: 0 (default) is neutral
+)") DECLARE_KEY(color_exposure) BOOST_HANA_STRING(R"(
+# LCD grid drawn over the console's own pixels (Vulkan only)
+# 0 (default): Off, up to 10: Strongest
+)") DECLARE_KEY(color_lcd) BOOST_HANA_STRING(R"(
 
 # Percent of the light that lit models such as characters keep (Vulkan only)
 # 20 - 100: 100 (default) is neutral
@@ -331,30 +337,6 @@ static const char* android_config_default_file_content = (BOOST_HANA_STRING(R"(
 # (Vulkan only)
 # 30 - 100 (default: 100)
 )") DECLARE_KEY(output_resolution) BOOST_HANA_STRING(R"(
-
-# Brightness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
-") DECLARE_KEY(color_brightness) BOOST_HANA_STRING(R"(
-
-# Contrast of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
-") DECLARE_KEY(color_contrast) BOOST_HANA_STRING(R"(
-
-# Saturation of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
-") DECLARE_KEY(color_saturation) BOOST_HANA_STRING(R"(
-
-# Gamma of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
-") DECLARE_KEY(color_gamma) BOOST_HANA_STRING(R"(
-
-# Whiteness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
-") DECLARE_KEY(color_whiteness) BOOST_HANA_STRING(R"(
-
-# Redness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
-") DECLARE_KEY(color_red) BOOST_HANA_STRING(R"(
-
-# Greenness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
-") DECLARE_KEY(color_green) BOOST_HANA_STRING(R"(
-
-# Blueness of the picture shown, -100 to 100 (default: 0, neutral; Vulkan only)
-") DECLARE_KEY(color_blue) BOOST_HANA_STRING(R"(
 
 # Delays the game render thread by the specified amount of microseconds
 # Set to 0 for no delay, only useful in dynamic-fps games to simulate GPU delay.

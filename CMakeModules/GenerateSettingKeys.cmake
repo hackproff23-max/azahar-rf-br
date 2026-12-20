@@ -123,6 +123,8 @@ foreach(KEY IN ITEMS
     "color_red"
     "color_green"
     "color_blue"
+    "color_exposure"
+    "color_lcd"
     "character_light"
     "ui_light"
     "pp_shader_name"

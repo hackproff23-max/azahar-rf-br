@@ -1382,6 +1382,34 @@ class SettingsFragmentPresenter(
                 )
             )
             add(
+                SliderSetting(
+                    editingSettings,
+                    IntSetting.COLOR_EXPOSURE,
+                    R.string.color_exposure,
+                    R.string.color_controls_description,
+                    -100,
+                    100,
+                    "",
+                    IntSetting.COLOR_EXPOSURE.key,
+                    IntSetting.COLOR_EXPOSURE.defaultValue.toFloat(),
+                    0
+                )
+            )
+            add(
+                SliderSetting(
+                    editingSettings,
+                    IntSetting.COLOR_LCD,
+                    R.string.color_lcd,
+                    R.string.color_lcd_description,
+                    0,
+                    10,
+                    "",
+                    IntSetting.COLOR_LCD.key,
+                    IntSetting.COLOR_LCD.defaultValue.toFloat(),
+                    0
+                )
+            )
+            add(
                 SwitchSetting(
                     editingSettings,
                     BooleanSetting.LINEAR_FILTERING,

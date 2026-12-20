@@ -28,10 +28,34 @@ layout (push_constant, std140) uniform DrawInfo {
 };
 
 // The colour controls ride in the spare bytes of the screen ids and the interlaced flag
-// (see PresentUniformData), each as its value + 128; a byte of 0 is neutral
+// (see PresentUniformData), each as its value + 128; a byte of 0 is neutral. The exposure is in
+// the top byte of the interlaced flag, the LCD grid (0 to 10) in bits 2 to 5 of screen_id_r.
 float ColorControl(int packed, int shift) {
     int packed_byte = (packed >> shift) & 255;
     return packed_byte == 0 ? 0.0 : float(packed_byte - 128) / 100.0;
+}
+
+// The LCD grid: the picture is cut into the console's own pixels (240 along the shorter side of
+// the screen, the longer has as many as its length says: 400 or 320) and the edges of each are
+// darkened, more with a larger [strength] (0 to 1). Left out where the pixels are drawn too small
+// for the grid to be seen, as it would only shimmer.
+vec3 ApplyLcdGrid(vec3 c, float strength) {
+    bool in_image = screen_area.z > screen_area.x && screen_area.w > screen_area.y;
+    vec2 origin = in_image ? screen_area.xy : vec2(0.0);
+    vec2 span = in_image ? screen_area.zw - screen_area.xy : vec2(1.0);
+    vec2 texels = max(span * image_size.xy, vec2(1.0));
+    vec2 cells = 240.0 * texels / min(texels.x, texels.y);
+    vec2 p = (frag_tex_coord - origin) / span * cells;
+    // Cells in one pixel of the display (the screen's 240 lines are output_rows pixels there;
+    // no derivatives, as this is also called where only some pixels of a draw come)
+    float density = 240.0 / max(output_rows, 1.0);
+    float fade = 1.0 - smoothstep(0.25, 0.5, density);
+    // 0 in the middle of a cell, 1 at its edges
+    vec2 edge = abs(fract(p) - 0.5) * 2.0;
+    float line = smoothstep(0.7, 1.0, max(edge.x, edge.y));
+    float amount = strength * fade;
+    // (What the lines take from the picture is given back to the rest of it)
+    return c * (1.0 + 0.2 * amount) * (1.0 - 0.75 * amount * line);
 }
 
 vec3 ApplyColorControls(vec3 c) {
@@ -43,9 +67,17 @@ vec3 ApplyColorControls(vec3 c) {
     float red = ColorControl(screen_id_r, 24);
     float green = ColorControl(reverse_interlaced, 8);
     float blue = ColorControl(reverse_interlaced, 16);
+    float exposure = ColorControl(reverse_interlaced, 24);
+    float lcd = float((screen_id_r >> 2) & 15) / 10.0;
     if (brightness == 0.0 && contrast == 0.0 && saturation == 0.0 && gamma == 0.0 &&
-        whiteness == 0.0 && red == 0.0 && green == 0.0 && blue == 0.0) {
+        whiteness == 0.0 && red == 0.0 && green == 0.0 && blue == 0.0 && exposure == 0.0 &&
+        lcd == 0.0) {
         return c;
+    }
+    if (exposure != 0.0) {
+        // In stops of light, as the camera setting of that name does (done on linear light)
+        c = pow(clamp(c, 0.0, 1.0), vec3(2.2)) * exp2(1.5 * exposure);
+        c = pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
     }
     c *= vec3(1.0 + 0.75 * red, 1.0 + 0.75 * green, 1.0 + 0.75 * blue);
     c += brightness * 0.5;
@@ -54,6 +86,9 @@ vec3 ApplyColorControls(vec3 c) {
     c = mix(vec3(luma), c, 1.0 + saturation);
     c = pow(clamp(c, 0.0, 1.0), vec3(exp2(-gamma)));
     c = whiteness > 0.0 ? mix(c, vec3(1.0), whiteness * 0.8) : c * (1.0 + whiteness * 0.8);
+    if (lcd > 0.0) {
+        c = ApplyLcdGrid(c, lcd);
+    }
     return clamp(c, 0.0, 1.0);
 }
 

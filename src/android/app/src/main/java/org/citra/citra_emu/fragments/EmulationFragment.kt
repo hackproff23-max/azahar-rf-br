@@ -1270,7 +1270,9 @@ class EmulationFragment :
             R.string.color_whiteness,
             R.string.color_red,
             R.string.color_green,
-            R.string.color_blue
+            R.string.color_blue,
+            R.string.color_exposure,
+            R.string.color_lcd
         )
 
         dialogBinding.apply {
@@ -1282,7 +1284,9 @@ class EmulationFragment :
                 sliderWhiteness,
                 sliderRed,
                 sliderGreen,
-                sliderBlue
+                sliderBlue,
+                sliderExposure,
+                sliderLcd
             )
             val texts = listOf(
                 textBrightness,
@@ -1292,13 +1296,20 @@ class EmulationFragment :
                 textWhiteness,
                 textRed,
                 textGreen,
-                textBlue
+                textBlue,
+                textExposure,
+                textLcd
             )
 
             fun update() {
                 sliders.forEachIndexed { index, slider ->
+                    // (The LCD grid, the last, is 0 to 10, with no sign)
                     texts[index].text = getString(
-                        R.string.color_control_value,
+                        if (index == sliders.lastIndex) {
+                            R.string.color_lcd_value
+                        } else {
+                            R.string.color_control_value
+                        },
                         getString(labels[index]),
                         slider.value.toInt()
                     )
@@ -1315,7 +1326,7 @@ class EmulationFragment :
                 slider.value = activeSettings
                     .get(screenAdjustmentUtil.colorControlSettings[index])
                     .toFloat()
-                    .coerceIn(-100f, 100f)
+                    .coerceIn(slider.valueFrom, slider.valueTo)
                 slider.addOnChangeListener { _, _, _ -> applyChoice() }
             }
             sliderCharacterLight.value = activeSettings

@@ -1087,6 +1087,10 @@
     <string name="color_red">Vermelhidão</string>
     <string name="color_green">Verdidão</string>
     <string name="color_blue">Azulão</string>
+    <string name="color_exposure">Exposição</string>
+    <string name="color_lcd">Grade LCD</string>
+    <string name="color_lcd_description">Desenha os pixels do próprio console como uma grade de LCD. 0 desliga, 10 é o mais forte. Somente Vulkan.</string>
+    <string name="color_lcd_value">%1$s: %2$d</string>
     <string name="screen_supersampling">Superamostragem</string>
     <string name="screen_supersampling_description">Com resolução interna acima da tela, cada pixel é a média de todos os pixels renderizados que cobre, suavizando bordas e detalhes. Desligado, a imagem é apenas filtrada até a tela. Somente Vulkan.</string>
     <string name="output_resolution">Resolução de saída (Menor melhora velocidade)</string>

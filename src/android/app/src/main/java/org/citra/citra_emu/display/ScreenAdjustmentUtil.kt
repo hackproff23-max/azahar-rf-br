@@ -156,12 +156,14 @@ class ScreenAdjustmentUtil(private val context: Context, private val windowManag
         IntSetting.COLOR_WHITENESS,
         IntSetting.COLOR_RED,
         IntSetting.COLOR_GREEN,
-        IntSetting.COLOR_BLUE
+        IntSetting.COLOR_BLUE,
+        IntSetting.COLOR_EXPOSURE,
+        IntSetting.COLOR_LCD
     )
 
     /**
-     * Shows the next frames with these colour controls (each -100 to 100, 0 neutral), without
-     * storing them: that is for [saveColorControls].
+     * Shows the next frames with these colour controls (each -100 to 100, 0 neutral, but the
+     * last, the LCD grid, 0 to 10), without storing them: that is for [saveColorControls].
      */
     fun changeColorControls(values: List<Int>) {
         val settings = CitraSettings.activeSettings
@@ -171,7 +173,7 @@ class ScreenAdjustmentUtil(private val context: Context, private val windowManag
         // (Only these, as reloading all settings interrupts the sound)
         NativeLibrary.setColorControls(
             values[0], values[1], values[2], values[3],
-            values[4], values[5], values[6], values[7]
+            values[4], values[5], values[6], values[7], values[8], values[9]
         )
     }
 
