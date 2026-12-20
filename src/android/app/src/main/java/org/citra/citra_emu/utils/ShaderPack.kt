@@ -34,9 +34,19 @@ object ShaderPack {
     val postProcessingFolder: File?
         get() = DirectoryInitialization.userRootRawDir()?.let { File(it, FOLDER_NAME) }
 
-    /** Where the pack is: its folders (crt, handheld, ...) are in it */
+    /**
+     * Where the pack is: its folders (crt, handheld, ...) are in it. The one in the Azahar
+     * folder where that can be written to, else the app's own folder (which always can).
+     */
     val folder: File
-        get() = postProcessingFolder?.let { File(it, "slang") } ?: oldFolder
+        get() = postProcessingFolder?.takeIf { canWriteTo(it) }?.let { File(it, "slang") }
+            ?: oldFolder
+
+    private fun canWriteTo(dir: File): Boolean = try {
+        (dir.isDirectory || dir.mkdirs()) && dir.canWrite()
+    } catch (_: Exception) {
+        false
+    }
 
     /** What the person imported: a download of the pack leaves it alone */
     val importFolder: File
@@ -53,6 +63,10 @@ object ShaderPack {
     fun prepareFolders() {
         try {
             val base = postProcessingFolder ?: return
+            if (!canWriteTo(base)) {
+                Log.warning("[ShaderPack] " + base.path + " cannot be written to, using the app folder")
+                return
+            }
             val target = folder
             val old = oldFolder
             if (old.isDirectory && !old.list().isNullOrEmpty() &&
@@ -165,9 +179,14 @@ object ShaderPack {
             val target = folder
             val staging = File(target.parentFile, "slang.new")
             staging.deleteRecursively()
-            staging.mkdirs()
-            val stagingPath = staging.canonicalPath + File.separator
+            if (!staging.mkdirs() && !staging.isDirectory) {
+                throw IOException("could not create ${staging.path}")
+            }
+            // (Names are only normalised, not resolved: a path of the storage can be a link)
+            val stagingPath = staging.normalize().path + File.separator
             val presets = mutableListOf<String>()
+            var skipped = 0
+            var firstFailure: String? = null
             try {
                 ZipInputStream(BufferedInputStream(FileInputStream(zip))).use { entries ->
                     var entry = entries.nextEntry
@@ -175,30 +194,52 @@ object ShaderPack {
                         if (cancelled()) {
                             throw Cancelled()
                         }
-                        val file = File(staging, entry.name).canonicalFile
+                        val file = File(staging, entry.name.replace('\\', '/')).normalize()
                         // (Nothing written outside the folder, whatever the names in the zip)
                         if (!file.path.startsWith(stagingPath)) {
                             throw IOException(
                                 "the pack has a file outside its folder: ${entry.name}"
                             )
                         }
-                        if (entry.isDirectory) {
-                            file.mkdirs()
-                        } else {
-                            file.parentFile?.mkdirs()
-                            FileOutputStream(file).use { entries.copyTo(it) }
-                            if (file.name.endsWith(PRESET_EXTENSION, ignoreCase = true)) {
-                                presets += file.relativeTo(staging).invariantSeparatorsPath
+                        try {
+                            if (entry.isDirectory) {
+                                file.mkdirs()
+                            } else {
+                                file.parentFile?.mkdirs()
+                                FileOutputStream(file).use { entries.copyTo(it) }
+                                if (file.name.endsWith(PRESET_EXTENSION, ignoreCase = true)) {
+                                    presets += file.relativeTo(staging).invariantSeparatorsPath
+                                }
                             }
+                        } catch (e: IOException) {
+                            // (One file the storage refuses, a name it does not take, say, does
+                            // not stop the rest: only the presets using it will not load)
+                            skipped++
+                            if (firstFailure == null) {
+                                firstFailure = "${entry.name}: ${e.message}"
+                            }
+                            file.delete()
                         }
                         entry = entries.nextEntry
                     }
+                }
+                if (skipped > 0) {
+                    Log.warning("[ShaderPack] $skipped files could not be unpacked, first: $firstFailure")
+                }
+                if (presets.isEmpty()) {
+                    throw IOException(
+                        "nothing could be unpacked into ${staging.path}" +
+                            (firstFailure?.let { " ($it)" } ?: "")
+                    )
                 }
                 File(staging, INDEX).writeText(
                     presets.sortedBy { it.lowercase() }.joinToString("\n")
                 )
             } catch (e: Exception) {
                 staging.deleteRecursively()
+                if (e !is Cancelled) {
+                    Log.error("[ShaderPack] unpacking failed: " + e.message)
+                }
                 throw e
             }
             // What the person imported stays through an update of the pack
@@ -208,7 +249,19 @@ object ShaderPack {
             }
             target.deleteRecursively()
             if (!staging.renameTo(target)) {
-                throw IOException("the pack could not be put in place")
+                // (Some storage does not rename a folder with that many files: copied then)
+                val copied = try {
+                    target.deleteRecursively()
+                    staging.copyRecursively(target, overwrite = true)
+                } catch (_: Exception) {
+                    false
+                }
+                if (!copied) {
+                    // (The unpacked files stay in slang.new, nothing more is lost)
+                    Log.error("[ShaderPack] could not put ${staging.path} in place as ${target.path}")
+                    throw IOException("the pack could not be put in place at ${target.path}")
+                }
+                staging.deleteRecursively()
             }
             // (The list of presets is made again, with the imported ones in it)
             forgetIndex()

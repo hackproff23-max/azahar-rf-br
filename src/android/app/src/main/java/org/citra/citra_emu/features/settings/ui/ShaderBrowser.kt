@@ -119,7 +119,9 @@ class ShaderBrowser(
         if (presets != null) {
             val inUse = currentPreset.isNotEmpty() && currentPreset in presets
             add(Entry.Folder("", mark("$packName/", inUse)))
-        } else if (offerDownload) {
+        }
+        // (Also where only imported presets are there: the pack itself is still to download)
+        if (offerDownload) {
             add(Entry.Download(context.getString(R.string.shader_pack_download_item)))
         }
         shaders.sortedBy { it.lowercase() }.forEach {
@@ -148,7 +150,17 @@ class ShaderBrowser(
         return buildList {
             add(Entry.Up)
             if (path.isEmpty()) {
-                add(Entry.Download(context.getString(R.string.shader_pack_update_item)))
+                add(
+                    Entry.Download(
+                        context.getString(
+                            if (offerDownload) {
+                                R.string.shader_pack_download_item
+                            } else {
+                                R.string.shader_pack_update_item
+                            }
+                        )
+                    )
+                )
             }
             folders.forEach { (name, inUse) -> add(Entry.Folder(prefix + name, mark("$name/", inUse))) }
             addAll(here.sortedBy { it.label.lowercase() })

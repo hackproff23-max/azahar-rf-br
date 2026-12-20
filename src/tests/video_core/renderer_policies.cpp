@@ -9,6 +9,7 @@
 #include "video_core/heuristics/blur_target_policy.h"
 #include "video_core/heuristics/downscaled_target_policy.h"
 #include "video_core/heuristics/late_readback_policy.h"
+#include "video_core/heuristics/overlay_draw_policy.h"
 #include "video_core/heuristics/pacing_policy.h"
 #include "video_core/heuristics/resolution_policy.h"
 #include "video_core/heuristics/scale_policy.h"
@@ -1435,3 +1436,15 @@ TEST_CASE("TexelSteppedPolicy tracks small filter targets, expires, evicts LRU, 
 }
 
 } // namespace
+
+TEST_CASE("OverlayDrawPolicy treats draws not depth-tested as overlay", "[video_core]") {
+    using VideoCore::OverlayDrawPolicy;
+    // Test off: overlay, whatever the function register holds and whether or not depth is written
+    REQUIRE(OverlayDrawPolicy::IsOverlay({.depth_test_enabled = false, .depth_func_always = false}));
+    REQUIRE(OverlayDrawPolicy::IsOverlay({.depth_test_enabled = false, .depth_func_always = true}));
+    // Test on with "always": passes everything, overlay
+    REQUIRE(OverlayDrawPolicy::IsOverlay({.depth_test_enabled = true, .depth_func_always = true}));
+    // Test on with a real function: scene geometry, not overlay
+    REQUIRE_FALSE(
+        OverlayDrawPolicy::IsOverlay({.depth_test_enabled = true, .depth_func_always = false}));
+}

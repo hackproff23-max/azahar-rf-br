@@ -21,6 +21,7 @@ DEFAULT_PATHS = [
     "src/video_core/heuristics/front_buffer_pacing_policy.h",
     "src/video_core/heuristics/late_readback_policy.h",
     "src/video_core/heuristics/low_latency_pacing_policy.h",
+    "src/video_core/heuristics/overlay_draw_policy.h",
     "src/video_core/heuristics/pacing_policy.h",
     "src/video_core/heuristics/resolution_policy.h",
     "src/video_core/heuristics/scale_policy.h",

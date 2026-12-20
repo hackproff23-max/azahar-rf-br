@@ -139,6 +139,7 @@ add_library(video_core STATIC EXCLUDE_FROM_ALL
     heuristics/front_buffer_pacing_policy.h
     heuristics/late_readback_policy.h
     heuristics/low_latency_pacing_policy.h
+    heuristics/overlay_draw_policy.h
     heuristics/pacing_policy.h
     heuristics/resolution_policy.h
     heuristics/scale_policy.h

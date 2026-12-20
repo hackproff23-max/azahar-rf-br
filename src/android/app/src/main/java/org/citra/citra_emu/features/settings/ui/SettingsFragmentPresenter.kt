@@ -971,18 +971,20 @@ class SettingsFragmentPresenter(
             val shaders = withContext(Dispatchers.IO) {
                 NativeLibrary.getPostProcessingShaders().toList()
             }
-            val presets = if (usable && ShaderPack.isDownloaded) {
-                withContext(Dispatchers.IO) { ShaderPack.presets() }
+            // (The pack's presets and the ones imported, the pack there or not)
+            val presets = if (usable) {
+                withContext(Dispatchers.IO) { ShaderPack.presets().takeIf { it.isNotEmpty() } }
             } else {
                 null
             }
+            val packDownloaded = withContext(Dispatchers.IO) { ShaderPack.isDownloaded }
             val preset = editingSettings.get(StringSetting.SHADER_PRESET)
             val shader = editingSettings.get(StringSetting.PP_SHADER_NAME)
             ShaderBrowser(
                 activity,
                 shaders,
                 presets,
-                offerDownload = usable && presets == null,
+                offerDownload = usable && !packDownloaded,
                 // (Where a preset is drawn, the shader set beside it is not)
                 currentShader = if (usable && preset.isNotEmpty()) "" else shader,
                 currentPreset = preset,

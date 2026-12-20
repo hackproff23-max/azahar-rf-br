@@ -7,6 +7,7 @@ package org.citra.citra_emu.utils
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
+import androidx.documentfile.provider.DocumentFile
 import java.io.BufferedInputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -28,10 +29,15 @@ object ShaderImport {
         when {
             lower.endsWith(".glsl") -> {
                 val root = DirectoryInitialization.userRootRawDir()
-                    ?: throw IOException(context.getString(R.string.shader_import_no_access))
-                val folder = File(root, "shaders")
-                folder.mkdirs()
-                copy(context, uri, File(folder, name))
+                if (root != null) {
+                    val folder = File(root, "shaders")
+                    folder.mkdirs()
+                    copy(context, uri, File(folder, name))
+                } else {
+                    // (No access to all files: through the storage framework, into the
+                    // folder the person gave the app)
+                    copyToTree(context, uri, "shaders", name)
+                }
             }
 
             lower.endsWith(".slangp") || lower.endsWith(".slang") -> {
@@ -68,6 +74,30 @@ object ShaderImport {
         }
         val picked = name ?: uri.lastPathSegment ?: "shader"
         return File(picked).name.ifEmpty { "shader" }
+    }
+
+    private fun copyToTree(context: Context, uri: Uri, folderName: String, name: String) {
+        val userPath = DirectoryInitialization.userPath
+        if (userPath.isNullOrEmpty()) {
+            throw IOException(context.getString(R.string.shader_import_no_access))
+        }
+        val root = DocumentFile.fromTreeUri(context, Uri.parse(userPath))
+            ?: throw IOException(context.getString(R.string.shader_import_no_access))
+        val folder = root.findFile(folderName)?.takeIf { it.isDirectory }
+            ?: root.createDirectory(folderName)
+            ?: throw IOException(context.getString(R.string.shader_import_no_access))
+        folder.findFile(name)?.delete()
+        // (A type of no kind, so that the name is kept as it is)
+        val file = folder.createFile("application/octet-stream", name)
+            ?: throw IOException(context.getString(R.string.shader_import_no_access))
+        val input = context.contentResolver.openInputStream(uri)
+            ?: throw IOException("the file could not be opened")
+        input.use { source ->
+            (context.contentResolver.openOutputStream(file.uri, "wt")
+                ?: throw IOException("the folder could not be written to")).use { output ->
+                source.copyTo(output)
+            }
+        }
     }
 
     private fun copy(context: Context, uri: Uri, target: File) {

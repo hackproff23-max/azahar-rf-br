@@ -5,10 +5,12 @@
 #include <bit>
 #include <cstring>
 #include "common/alignment.h"
+#include "common/logging/log.h"
 #include "common/math_util.h"
 #include "common/settings.h"
 #include "common/trace_markers.h"
 #include "core/memory.h"
+#include "video_core/heuristics/overlay_draw_policy.h"
 #include "video_core/pica/pica_core.h"
 #include "video_core/rasterizer_accelerated.h"
 
@@ -273,9 +275,24 @@ void RasterizerAccelerated::SyncDrawUniforms() {
             static_cast<f32>(Settings::values.character_light.GetValue()) / 100.f;
         f32 overlay = 1.f;
         if (const f32 ui = static_cast<f32>(Settings::values.ui_light.GetValue()) / 100.f;
-            ui < 1.f && regs.framebuffer.output_merger.depth_test_enable == 0 &&
-            regs.framebuffer.output_merger.depth_write_enable == 0) {
-            overlay = ui;
+            ui < 1.f) {
+            // An overlay draw (see OverlayDrawPolicy) is one not tested against the depth buffer
+            const auto& merger = regs.framebuffer.output_merger;
+            if (OverlayDrawPolicy::IsOverlay(
+                    {.depth_test_enabled = merger.depth_test_enable != 0,
+                     .depth_func_always = merger.depth_test_func.Value() ==
+                                          Pica::FramebufferRegs::CompareFunc::Always})) {
+                overlay = ui;
+                static bool logged = false;
+                if (!logged) {
+                    logged = true;
+                    LOG_INFO(Render_Vulkan,
+                             "Overlay light: first overlay draw (depth test {}, write {}, func {})",
+                             static_cast<u32>(merger.depth_test_enable),
+                             static_cast<u32>(merger.depth_write_enable),
+                             static_cast<u32>(merger.depth_test_func.Value()));
+                }
+            }
         }
         if (scale != fs_data.character_light.x || overlay != fs_data.character_light.y) {
             fs_data.character_light = Common::Vec4f{scale, overlay, 1.f, 1.f};
