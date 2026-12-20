@@ -48,6 +48,7 @@ object DirectoryInitialization {
                     NativeLibrary.logUserDirectory(userPath.toString())
                     NativeLibrary.createConfigFile()
                     GpuDriverHelper.initializeDriverParameters()
+                    ShaderPack.prepareFolders()
                     NativeLibrary.setShaderPresetFolder(ShaderPack.folder.path)
                     DirectoryInitializationState.CITRA_DIRECTORIES_INITIALIZED
                 } else {

@@ -13,6 +13,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.zip.ZipInputStream
 import org.citra.citra_emu.CitraApplication
+import org.citra.citra_emu.NativeLibrary
 
 /**
  * libretro's pack of RetroArch shaders (the "slang" ones, which the Vulkan renderer runs with
@@ -22,18 +23,79 @@ import org.citra.citra_emu.CitraApplication
 object ShaderPack {
     const val URL = "https://buildbot.libretro.com/assets/frontend/shaders_slang.zip"
 
-    /** Where the pack is: its folders (crt, handheld, ...) are in it */
-    val folder: File
+    /** Where the pack was kept before: the app's own files folder */
+    private val oldFolder: File
         get() {
             val context = CitraApplication.appContext
             return File(context.getExternalFilesDir(null) ?: context.filesDir, "shaders/slang")
         }
 
+    /** The "pos-processamento" folder of the Azahar folder, where raw file access reaches it */
+    val postProcessingFolder: File?
+        get() = DirectoryInitialization.userRootRawDir()?.let { File(it, FOLDER_NAME) }
+
+    /** Where the pack is: its folders (crt, handheld, ...) are in it */
+    val folder: File
+        get() = postProcessingFolder?.let { File(it, "slang") } ?: oldFolder
+
+    /** What the person imported: a download of the pack leaves it alone */
+    val importFolder: File
+        get() = File(folder, IMPORTED)
+
     val isDownloaded: Boolean
-        get() = folder.isDirectory && !folder.list().isNullOrEmpty()
+        get() = folder.isDirectory && folder.list().orEmpty().any { it != IMPORTED }
+
+    /**
+     * Makes the "pos-processamento" folder of the Azahar folder (where raw file access reaches
+     * it) and moves the pack there from where it was kept before. To be called when the
+     * directories are set up.
+     */
+    fun prepareFolders() {
+        try {
+            val base = postProcessingFolder ?: return
+            val target = folder
+            val old = oldFolder
+            if (old.isDirectory && !old.list().isNullOrEmpty() &&
+                target.list().orEmpty().none { it != IMPORTED }
+            ) {
+                val kept = File(target, IMPORTED)
+                val staging = File(base, "slang.moving")
+                staging.deleteRecursively()
+                base.mkdirs()
+                if (!old.renameTo(staging)) {
+                    old.copyRecursively(staging, overwrite = true)
+                    old.deleteRecursively()
+                }
+                if (kept.isDirectory) {
+                    kept.renameTo(File(staging, IMPORTED))
+                }
+                target.deleteRecursively()
+                staging.renameTo(target)
+            }
+            importFolder.mkdirs()
+            val readme = File(base, "LEIAME.txt")
+            if (!readme.exists()) {
+                readme.writeText(
+                    "slang/            pacote de shaders do libretro (baixado pelo app)\n" +
+                        "slang/importados/ presets .slangp/.slang e .zip que voce importou\n" +
+                        "Shaders .glsl importados ficam na pasta shaders, ao lado desta.\n"
+                )
+            }
+        } catch (e: Exception) {
+            Log.error("[ShaderPack] could not prepare the folders: " + e.message)
+        }
+    }
+
+    /** The list of presets is made again the next time it is asked for */
+    fun forgetIndex() {
+        File(folder, INDEX).delete()
+        NativeLibrary.setShaderPresetFolder(folder.path)
+    }
 
     private const val PRESET_EXTENSION = ".slangp"
     private const val INDEX = "presets.txt"
+    private const val FOLDER_NAME = "pos-processamento"
+    private const val IMPORTED = "importados"
 
     /**
      * The presets in the pack, as paths in it ("handheld/lcd-grid-v2.slangp"), sorted. From the
@@ -139,10 +201,17 @@ object ShaderPack {
                 staging.deleteRecursively()
                 throw e
             }
+            // What the person imported stays through an update of the pack
+            val imported = File(target, IMPORTED)
+            if (imported.isDirectory) {
+                imported.renameTo(File(staging, IMPORTED))
+            }
             target.deleteRecursively()
             if (!staging.renameTo(target)) {
                 throw IOException("the pack could not be put in place")
             }
+            // (The list of presets is made again, with the imported ones in it)
+            forgetIndex()
         } finally {
             zip.delete()
         }

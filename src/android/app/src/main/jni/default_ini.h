@@ -297,6 +297,10 @@ static const char* android_config_default_file_content = (BOOST_HANA_STRING(R"(
 # 20 - 100: 100 (default) is neutral
 )") DECLARE_KEY(character_light) BOOST_HANA_STRING(R"(
 
+# Percent of the light that overlay draws such as dialogue balloons keep (Vulkan only)
+# 20 - 100: 100 (default) is neutral
+)") DECLARE_KEY(ui_light) BOOST_HANA_STRING(R"(
+
 # Whether to enable linear filtering or not
 # This is required for some shaders to work correctly
 # 0: Nearest, 1 (default): Linear

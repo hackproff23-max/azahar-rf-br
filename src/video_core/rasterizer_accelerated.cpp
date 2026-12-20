@@ -265,12 +265,22 @@ void RasterizerAccelerated::SyncDrawUniforms() {
         vs_data_dirty = true;
     }
 
-    // How much of the light of lit models (characters) is kept, from the in-game control
-    if (const f32 scale =
+    // How much of the light of lit models (characters, x) and of overlay draws, those with no
+    // depth test (dialogue balloons and the rest of the interface, y) is kept, from the
+    // in-game controls
+    {
+        const f32 scale =
             static_cast<f32>(Settings::values.character_light.GetValue()) / 100.f;
-        scale != fs_data.character_light.x) {
-        fs_data.character_light = Common::Vec4f{scale, scale, scale, scale};
-        fs_data_dirty = true;
+        f32 overlay = 1.f;
+        if (const f32 ui = static_cast<f32>(Settings::values.ui_light.GetValue()) / 100.f;
+            ui < 1.f && regs.framebuffer.output_merger.depth_test_enable == 0 &&
+            regs.framebuffer.output_merger.depth_write_enable == 0) {
+            overlay = ui;
+        }
+        if (scale != fs_data.character_light.x || overlay != fs_data.character_light.y) {
+            fs_data.character_light = Common::Vec4f{scale, overlay, 1.f, 1.f};
+            fs_data_dirty = true;
+        }
     }
 
     // The register that contains the flip bit also contains the framebuffer dimentions

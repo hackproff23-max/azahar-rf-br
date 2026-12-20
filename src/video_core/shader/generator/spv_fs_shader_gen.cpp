@@ -129,6 +129,13 @@ void FragmentModule::Generate() {
         UNIMPLEMENTED();
     }
 
+    // The light of overlay draws (dialogue balloons, the interface) kept, from the in-game
+    // control
+    const Id overlay_light{GetShaderDataMember(f32_id, ConstS32(31), ConstU32(1u))};
+    color = OpFMul(vec_ids.Get(4), color,
+                   OpCompositeConstruct(vec_ids.Get(4), overlay_light, overlay_light,
+                                        overlay_light, ConstF32(1.f)));
+
     // Write output color
     OpStore(color_id, color);
     OpReturn();

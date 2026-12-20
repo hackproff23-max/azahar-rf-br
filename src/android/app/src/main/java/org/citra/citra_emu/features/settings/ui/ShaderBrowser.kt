@@ -32,7 +32,8 @@ class ShaderBrowser(
     private val currentPreset: String,
     startFolder: String?,
     private val onPicked: (shader: String, preset: String) -> Unit,
-    private val onDownload: () -> Unit
+    private val onDownload: () -> Unit,
+    private val onImport: () -> Unit
 ) {
     private sealed class Entry(val label: String) {
         object Up : Entry("..")
@@ -40,6 +41,7 @@ class ShaderBrowser(
         class Shader(val name: String, label: String) : Entry(label)
         class Preset(val path: String, label: String) : Entry(label)
         class Download(label: String) : Entry(label)
+        class Import(label: String) : Entry(label)
     }
 
     private val packName = context.getString(R.string.shader_folder_retroarch)
@@ -77,6 +79,11 @@ class ShaderBrowser(
                     dialog.dismiss()
                     onDownload()
                 }
+
+                is Entry.Import -> {
+                    dialog.dismiss()
+                    onImport()
+                }
             }
         }
         dialog = MaterialAlertDialogBuilder(context)
@@ -108,6 +115,7 @@ class ShaderBrowser(
     }
 
     private fun top(): List<Entry> = buildList {
+        add(Entry.Import(context.getString(R.string.shader_import_item)))
         if (presets != null) {
             val inUse = currentPreset.isNotEmpty() && currentPreset in presets
             add(Entry.Folder("", mark("$packName/", inUse)))

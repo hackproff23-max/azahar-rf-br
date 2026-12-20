@@ -14,6 +14,9 @@ import android.os.Build
 import android.os.SystemClock
 import android.text.TextUtils
 import android.view.View
+import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
@@ -57,6 +60,7 @@ import org.citra.citra_emu.fragments.ResetSettingsDialogFragment
 import org.citra.citra_emu.utils.BirthdayMonth
 import org.citra.citra_emu.utils.BuildUtil
 import org.citra.citra_emu.utils.Log
+import org.citra.citra_emu.utils.ShaderImport
 import org.citra.citra_emu.utils.ShaderPack
 import org.citra.citra_emu.utils.SystemSaveGame
 import org.citra.citra_emu.utils.ThemeUtil
@@ -986,7 +990,8 @@ class SettingsFragmentPresenter(
                 onPicked = { pickedShader, pickedPreset ->
                     setPostProcessingShader(pickedShader, pickedPreset)
                 },
-                onDownload = { confirmShaderPackDownload() }
+                onDownload = { confirmShaderPackDownload() },
+                onImport = { importShader() }
             ).show()
         }
     }
@@ -1008,6 +1013,44 @@ class SettingsFragmentPresenter(
             fragmentView.onSettingChanged()
         }
         fragmentView.loadSettingsList()
+    }
+
+    /**
+     * Lets the person pick a shader file, brings it into the Azahar folder (see
+     * [ShaderImport]) and opens the browser again
+     */
+    private fun importShader() {
+        val activity = settingsActivity
+        val holder = arrayOfNulls<ActivityResultLauncher<Array<String>>>(1)
+        val launcher = activity.activityResultRegistry.register(
+            "import_shader_" + System.nanoTime(),
+            ActivityResultContracts.OpenDocument()
+        ) { uri ->
+            holder[0]?.unregister()
+            if (uri == null) {
+                openShaderBrowser()
+            } else {
+                activity.lifecycleScope.launch {
+                    val result = withContext(Dispatchers.IO) {
+                        runCatching { ShaderImport.importFile(activity, uri) }
+                    }
+                    result.onSuccess { message ->
+                        Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
+                        fragmentView.loadSettingsList()
+                        openShaderBrowser()
+                    }
+                    result.onFailure { error ->
+                        MaterialAlertDialogBuilder(activity)
+                            .setTitle(R.string.shader_import_failed)
+                            .setMessage(error.message ?: error.toString())
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show()
+                    }
+                }
+            }
+        }
+        holder[0] = launcher
+        launcher.launch(arrayOf("*/*"))
     }
 
     /** Asks before downloading libretro's shader pack (or its newest one), then opens it */

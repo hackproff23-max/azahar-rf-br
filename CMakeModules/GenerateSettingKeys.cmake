@@ -124,6 +124,7 @@ foreach(KEY IN ITEMS
     "color_green"
     "color_blue"
     "character_light"
+    "ui_light"
     "pp_shader_name"
     "anaglyph_shader_name"
     "shader_preset"

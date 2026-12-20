@@ -1336,9 +1336,28 @@ class EmulationFragment :
                 )
                 screenAdjustmentUtil.changeCharacterLight(newValue.toInt())
             }
+            sliderUiLight.value = activeSettings
+                .get(IntSetting.UI_LIGHT)
+                .toFloat()
+                .coerceIn(20f, 100f)
+            textUiLight.text = getString(
+                R.string.ui_light_value,
+                getString(R.string.ui_light),
+                sliderUiLight.value.toInt()
+            )
+            sliderUiLight.addOnChangeListener { _, newValue, _ ->
+                changed = true
+                textUiLight.text = getString(
+                    R.string.ui_light_value,
+                    getString(R.string.ui_light),
+                    newValue.toInt()
+                )
+                screenAdjustmentUtil.changeUiLight(newValue.toInt())
+            }
             buttonReset.setOnClickListener {
                 sliders.forEach { it.value = 0f }
                 sliderCharacterLight.value = 100f
+                sliderUiLight.value = 100f
                 applyChoice()
             }
             update()

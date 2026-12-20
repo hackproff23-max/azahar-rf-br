@@ -737,6 +737,8 @@ struct Values {
     SwitchableSetting<s32, true> color_blue{0, -100, 100, Keys::color_blue};
     /// Percent of the light that lit models (characters) keep, 100 neutral (Vulkan only)
     SwitchableSetting<s32, true> character_light{100, 20, 100, Keys::character_light};
+    /// Percent of the light that overlay draws (dialogue balloons, the interface) keep
+    SwitchableSetting<s32, true> ui_light{100, 20, 100, Keys::ui_light};
     SwitchableSetting<std::string> pp_shader_name{"None (builtin)", Keys::pp_shader_name};
     SwitchableSetting<std::string> anaglyph_shader_name{"Dubois (builtin)",
                                                         Keys::anaglyph_shader_name};

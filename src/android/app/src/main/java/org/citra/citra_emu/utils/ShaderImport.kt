@@ -1,0 +1,110 @@
+// Copyright 2026 Azahar Emulator Project
+// Licensed under GPLv3 or any later version
+// Refer to the LICENSE.txt file included.
+
+package org.citra.citra_emu.utils
+
+import android.content.Context
+import android.net.Uri
+import android.provider.OpenableColumns
+import java.io.BufferedInputStream
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
+import java.util.zip.ZipInputStream
+import org.citra.citra_emu.R
+
+/**
+ * Brings a shader the person picked into the Azahar folder: a .glsl file goes to the "shaders"
+ * folder (listed as the user's own shaders), RetroArch presets (.slangp, .slang or a .zip of
+ * them with the shaders they use) to "importados" in the pack's folder, which a download of the
+ * pack leaves alone.
+ */
+object ShaderImport {
+    /** Imports the file at [uri] and returns what to tell the person; throws if it cannot. */
+    fun importFile(context: Context, uri: Uri): String {
+        val name = displayName(context, uri)
+        val lower = name.lowercase()
+        when {
+            lower.endsWith(".glsl") -> {
+                val root = DirectoryInitialization.userRootRawDir()
+                    ?: throw IOException(context.getString(R.string.shader_import_no_access))
+                val folder = File(root, "shaders")
+                folder.mkdirs()
+                copy(context, uri, File(folder, name))
+            }
+
+            lower.endsWith(".slangp") || lower.endsWith(".slang") -> {
+                val folder = ShaderPack.importFolder
+                folder.mkdirs()
+                copy(context, uri, File(folder, name))
+                ShaderPack.forgetIndex()
+            }
+
+            lower.endsWith(".zip") -> {
+                unzip(context, uri, File(ShaderPack.importFolder, name.dropLast(4)))
+                ShaderPack.forgetIndex()
+            }
+
+            else -> throw IOException(
+                context.getString(R.string.shader_import_unsupported, name)
+            )
+        }
+        return context.getString(R.string.shader_import_done, name)
+    }
+
+    private fun displayName(context: Context, uri: Uri): String {
+        var name: String? = null
+        context.contentResolver.query(
+            uri,
+            arrayOf(OpenableColumns.DISPLAY_NAME),
+            null,
+            null,
+            null
+        )?.use {
+            if (it.moveToFirst()) {
+                name = it.getString(0)
+            }
+        }
+        val picked = name ?: uri.lastPathSegment ?: "shader"
+        return File(picked).name.ifEmpty { "shader" }
+    }
+
+    private fun copy(context: Context, uri: Uri, target: File) {
+        val input = context.contentResolver.openInputStream(uri)
+            ?: throw IOException("the file could not be opened")
+        input.use { source ->
+            FileOutputStream(target).use { output -> source.copyTo(output) }
+        }
+    }
+
+    private fun unzip(context: Context, uri: Uri, folder: File) {
+        val input = context.contentResolver.openInputStream(uri)
+            ?: throw IOException("the file could not be opened")
+        folder.deleteRecursively()
+        folder.mkdirs()
+        val base = folder.canonicalPath + File.separator
+        try {
+            ZipInputStream(BufferedInputStream(input)).use { entries ->
+                var entry = entries.nextEntry
+                while (entry != null) {
+                    val file = File(folder, entry.name).canonicalFile
+                    // (Nothing written outside the folder, whatever the names in the zip)
+                    if (!file.path.startsWith(base)) {
+                        throw IOException("the zip has a file outside its folder: ${entry.name}")
+                    }
+                    if (entry.isDirectory) {
+                        file.mkdirs()
+                    } else {
+                        file.parentFile?.mkdirs()
+                        FileOutputStream(file).use { entries.copyTo(it) }
+                    }
+                    entry = entries.nextEntry
+                }
+            }
+        } catch (e: Exception) {
+            folder.deleteRecursively()
+            throw e
+        }
+    }
+}

@@ -179,6 +179,7 @@ class ScreenAdjustmentUtil(private val context: Context, private val windowManag
         val settings = CitraSettings.activeSettings
         colorControlSettings.forEach { SettingsFile.saveSetting(it, settings) }
         SettingsFile.saveSetting(IntSetting.CHARACTER_LIGHT, settings)
+        SettingsFile.saveSetting(IntSetting.UI_LIGHT, settings)
     }
 
     /**
@@ -188,6 +189,15 @@ class ScreenAdjustmentUtil(private val context: Context, private val windowManag
     fun changeCharacterLight(value: Int) {
         CitraSettings.activeSettings.setByCurrentState(IntSetting.CHARACTER_LIGHT, value)
         NativeCharacterLight.setValue(value)
+    }
+
+    /**
+     * Shows the next frames with this share of the light of overlay draws (dialogue balloons),
+     * 20 to 100, without storing it: that is for [saveColorControls].
+     */
+    fun changeUiLight(value: Int) {
+        CitraSettings.activeSettings.setByCurrentState(IntSetting.UI_LIGHT, value)
+        NativeCharacterLight.setUiValue(value)
     }
 
     fun toggleScreenUpright() {

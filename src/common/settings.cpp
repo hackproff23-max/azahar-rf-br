@@ -131,6 +131,7 @@ void LogSettings() {
     log_setting("Renderer_ColorGreenness", values.color_green.GetValue());
     log_setting("Renderer_ColorBlueness", values.color_blue.GetValue());
     log_setting("Renderer_CharacterLight", values.character_light.GetValue());
+    log_setting("Renderer_UiLight", values.ui_light.GetValue());
     log_setting("Renderer_TextureFilter", GetTextureFilterName(values.texture_filter.GetValue()));
     log_setting("Renderer_TextureSampling",
                 GetTextureSamplingName(values.texture_sampling.GetValue()));
@@ -292,6 +293,7 @@ void RestoreGlobalState(bool is_powered_on) {
     values.color_green.SetGlobal(true);
     values.color_blue.SetGlobal(true);
     values.character_light.SetGlobal(true);
+    values.ui_light.SetGlobal(true);
     values.pp_shader_name.SetGlobal(true);
     values.anaglyph_shader_name.SetGlobal(true);
     values.shader_preset.SetGlobal(true);

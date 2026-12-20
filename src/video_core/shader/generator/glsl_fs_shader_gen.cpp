@@ -205,7 +205,7 @@ vec4 secondary_fragment_color = vec4(0.0);
         // Round the final fragment color to maintain the PICA's 8 bits of precision
         out += "combiner_output = byteround(combiner_output);\n";
         WriteBlending();
-        out += "color = combiner_output;\n";
+        out += "color = vec4(combiner_output.rgb * character_light.y, combiner_output.a);\n";
     }
 
     WriteLogicOp();

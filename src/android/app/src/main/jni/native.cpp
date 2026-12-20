@@ -737,6 +737,13 @@ void Java_org_citra_citra_1emu_NativeCharacterLight_setValue([[maybe_unused]] JN
     LOG_INFO(Frontend, "Character light set to {}%", value);
 }
 
+void Java_org_citra_citra_1emu_NativeCharacterLight_setUiValue([[maybe_unused]] JNIEnv* env,
+                                                               [[maybe_unused]] jobject obj,
+                                                               jint value) {
+    Settings::values.ui_light = value;
+    LOG_INFO(Frontend, "Overlay light set to {}%", value);
+}
+
 jboolean Java_org_citra_citra_1emu_NativeLibrary_areKeysAvailable([[maybe_unused]] JNIEnv* env,
                                                                   [[maybe_unused]] jobject obj) {
     HW::AES::InitKeys();

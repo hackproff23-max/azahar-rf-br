@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shader_import_item">Importar shader…</string>
+    <string name="shader_import_done">Importado: %1$s</string>
+    <string name="shader_import_failed">Não foi possível importar</string>
+    <string name="shader_import_no_access">Para importar um shader .glsl, permita que o Azahar acesse todos os arquivos (Configurações, Apps, Azahar, Permissões, Arquivos).</string>
+    <string name="shader_import_unsupported">%1$s não é um arquivo de shader. Use .glsl, .slangp, .slang ou um .zip de presets.</string>
+</resources>
