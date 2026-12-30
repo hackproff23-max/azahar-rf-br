@@ -141,6 +141,69 @@ bool PokeBox(vec2 p, float x0, float y0, float x1, float y1) {
     return p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1;
 }
 
+int PokeHit(int id, vec2 origin, vec2 span, int ax, int ay, bool fx, bool fy, vec2 pt, vec3 rgb, float tol) {
+    vec2 n = pt / vec2(320.0, 240.0);
+    vec2 t = vec2(0.0);
+    t[ax] = fx ? 1.0 - n.x : n.x;
+    t[ay] = fy ? 1.0 - n.y : n.y;
+    return distance(PokeSample(id, origin + t * span).rgb, rgb / 255.0) < tol ? 1 : 0;
+}
+
+// SO_BOTOES v2: telas extras
+int PokeExtra(int id, vec2 origin, vec2 span, int ax, int ay, bool fx, bool fy) {
+    // mapa ORAS
+    {
+        int h = 0;
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(290, 50), vec3(209, 92, 77), 0.16);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(290, 150), vec3(200, 55, 59), 0.16);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(10, 228), vec3(110, 109, 123), 0.16);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(300, 228), vec3(109, 109, 119), 0.16);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(120, 8), vec3(26, 18, 4), 0.16);
+        if (h >= 4) return 1;
+    }
+    // menu ORAS
+    {
+        int h = 0;
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(160, 190), vec3(212, 211, 225), 0.14);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(160, 62), vec3(241, 240, 245), 0.14);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(60, 10), vec3(101, 101, 101), 0.14);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(60, 228), vec3(102, 102, 102), 0.14);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(250, 190), vec3(212, 211, 225), 0.14);
+        if (h >= 4) return 2;
+    }
+    // batalha ORAS
+    {
+        int h = 0;
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(130, 80), vec3(233, 58, 1), 0.22);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(190, 125), vec3(233, 1, 1), 0.22);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(25, 45), vec3(255, 255, 255), 0.22);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(25, 208), vec3(244, 193, 73), 0.22);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(130, 232), vec3(56, 57, 57), 0.22);
+        if (h >= 4) return 3;
+    }
+    // golpes ORAS
+    {
+        int h = 0;
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(160, 30), vec3(170, 145, 144), 0.18);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(160, 75), vec3(223, 62, 6), 0.18);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(22, 222), vec3(153, 137, 93), 0.18);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(250, 232), vec3(87, 204, 118), 0.18);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(268, 220), vec3(42, 178, 222), 0.18);
+        if (h >= 4) return 4;
+    }
+    // menu USUM
+    {
+        int h = 0;
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(160, 12), vec3(246, 233, 119), 0.18);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(12, 60), vec3(226, 198, 36), 0.18);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(160, 222), vec3(247, 231, 113), 0.18);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(8, 230), vec3(108, 194, 251), 0.18);
+        h += PokeHit(id, origin, span, ax, ay, fx, fy, vec2(200, 232), vec3(2, 185, 245), 0.18);
+        if (h >= 4) return 5;
+    }
+    return 0;
+}
+
 void PokeOverlay() {
     bool in_image = screen_area.z > screen_area.x && screen_area.w > screen_area.y;
     vec2 origin = in_image ? screen_area.xy : vec2(0.0);
@@ -185,6 +248,7 @@ void PokeOverlay() {
     }
 
     bool keep = true;
+    int extra = PokeExtra(id, origin, span, ax, ay, fx, fy);
     if (mainHits >= 4) {
         vec2 poke[7] = vec2[](vec2(0, 32), vec2(43, 44), vec2(73, 66), vec2(91, 117), vec2(0, 118), vec2(0), vec2(0));
         vec2 bag[7] = vec2[](vec2(0, 122), vec2(90, 123), vec2(71, 176), vec2(48, 197), vec2(0, 224), vec2(0), vec2(0));
@@ -197,6 +261,35 @@ void PokeOverlay() {
         keep = PokeBox(p, 144.0, 22.0, 320.0, 73.0) || PokeBox(p, 144.0, 73.5, 320.0, 123.0) ||
                PokeBox(p, 144.0, 123.5, 320.0, 172.0) || PokeBox(p, 144.0, 172.5, 320.0, 222.0) ||
                PokeBox(p, 204.0, 2.0, 320.0, 19.0) || PokeBox(p, 0.0, 206.0, 38.0, 240.0);
+    } else if (extra == 1) { // mapa ORAS
+        keep = PokeBox(p, 0.0, 6.0, 244.0, 192.0) ||
+               PokeBox(p, 46.0, 208.0, 196.0, 240.0);
+    } else if (extra == 2) { // menu ORAS
+        keep = PokeBox(p, 5.0, 42.0, 156.0, 79.0) ||
+               PokeBox(p, 165.0, 42.0, 316.0, 79.0) ||
+               PokeBox(p, 5.0, 100.0, 156.0, 139.0) ||
+               PokeBox(p, 165.0, 100.0, 316.0, 139.0) ||
+               PokeBox(p, 290.0, 218.0, 315.0, 236.0);
+    } else if (extra == 3) { // batalha ORAS
+        keep = length((p - vec2(159, 105)) / vec2(110, 80)) < 1.0 ||
+               PokeBox(p, 0.0, 183.0, 91.0, 240.0) ||
+               PokeBox(p, 115.0, 203.0, 206.0, 240.0) ||
+               length((p - vec2(288, 236)) / vec2(55, 56)) < 1.0;
+    } else if (extra == 4) { // golpes ORAS
+        keep = PokeBox(p, 0.0, 36.0, 156.0, 98.0) ||
+               PokeBox(p, 165.0, 46.0, 320.0, 98.0) ||
+               PokeBox(p, 0.0, 106.0, 156.0, 159.0) ||
+               PokeBox(p, 165.0, 106.0, 320.0, 159.0) ||
+               PokeBox(p, 256.0, 199.0, 320.0, 240.0);
+    } else if (extra == 5) { // menu USUM
+        keep = PokeBox(p, 27.0, 30.0, 146.0, 91.0) ||
+               PokeBox(p, 178.0, 30.0, 290.0, 91.0) ||
+               PokeBox(p, 27.0, 91.0, 146.0, 149.0) ||
+               PokeBox(p, 178.0, 91.0, 290.0, 149.0) ||
+               PokeBox(p, 27.0, 150.0, 146.0, 208.0) ||
+               PokeBox(p, 178.0, 150.0, 290.0, 208.0) ||
+               PokeBox(p, 0.0, 209.0, 40.0, 240.0) ||
+               PokeBox(p, 182.0, 207.0, 320.0, 240.0);
     }
     if (!keep) discard;
 }
