@@ -119,7 +119,90 @@ mediump vec3 SampleScreen(highp vec2 coord) {
 #endif
 }
 
+// SO_BOTOES: nos menus de batalha, apaga o fundo da tela de baixo
+vec4 PokeSample(int id, vec2 uv) {
+    if (id == 0) return textureLod(screen_textures[0], uv, 0.0);
+    if (id == 1) return textureLod(screen_textures[1], uv, 0.0);
+    return textureLod(screen_textures[2], uv, 0.0);
+}
+
+bool PokeInPoly(vec2 p, vec2 v[7], int n) {
+    bool inside = false;
+    for (int i = 0, j = n - 1; i < n; j = i++) {
+        if ((v[i].y > p.y) != (v[j].y > p.y) &&
+            p.x < (v[j].x - v[i].x) * (p.y - v[i].y) / (v[j].y - v[i].y) + v[i].x) {
+            inside = !inside;
+        }
+    }
+    return inside;
+}
+
+bool PokeBox(vec2 p, float x0, float y0, float x1, float y1) {
+    return p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1;
+}
+
+void PokeOverlay() {
+    bool in_image = screen_area.z > screen_area.x && screen_area.w > screen_area.y;
+    vec2 origin = in_image ? screen_area.xy : vec2(0.0);
+    vec2 span = in_image ? screen_area.zw - screen_area.xy : vec2(1.0);
+    vec2 q = (frag_tex_coord - origin) / span;
+    vec2 dx = dFdx(q);
+    vec2 dy = dFdy(q);
+    // so a tela de baixo (320x240, proporcao 4:3)
+    vec2 texels = max(span * image_size.xy, vec2(1.0));
+    float ratio = max(texels.x, texels.y) / min(texels.x, texels.y);
+    if (abs(ratio - 4.0 / 3.0) > 0.05) return;
+
+    // descobre a orientacao da textura (ela costuma vir girada)
+    int ax = abs(dx.x) > abs(dx.y) ? 0 : 1;
+    int ay = 1 - ax;
+    bool fx = dx[ax] < 0.0;
+    bool fy = dy[ay] < 0.0;
+    vec2 p = vec2(fx ? 1.0 - q[ax] : q[ax], fy ? 1.0 - q[ay] : q[ay]) * vec2(320.0, 240.0);
+    int id = screen_id_l & 3;
+
+    // pontos de referencia: x, y (tela 320x240)
+    const vec2 mp[5] = vec2[](vec2(6, 48), vec2(6, 135), vec2(310, 70), vec2(117, 232), vec2(205, 232));
+    const vec3 mc[5] = vec3[](vec3(81, 200, 0), vec3(248, 152, 78), vec3(250, 62, 250),
+                              vec3(56, 184, 221), vec3(51, 172, 219));
+    const vec2 ap[5] = vec2[](vec2(6, 48), vec2(20, 105), vec2(6, 135), vec2(100, 20), vec2(4, 216));
+    const vec3 ac[5] = vec3[](vec3(24, 59, 0), vec3(30, 56, 39), vec3(70, 46, 22),
+                              vec3(45, 60, 69), vec3(130, 205, 253));
+    int mainHits = 0;
+    int atkHits = 0;
+    for (int i = 0; i < 10; i++) {
+        bool isMain = i < 5;
+        int k = i % 5;
+        vec2 n = (isMain ? mp[k] : ap[k]) / vec2(320.0, 240.0);
+        vec2 t = vec2(0.0);
+        t[ax] = fx ? 1.0 - n.x : n.x;
+        t[ay] = fy ? 1.0 - n.y : n.y;
+        vec3 c = PokeSample(id, origin + t * span).rgb;
+        vec3 alvo = (isMain ? mc[k] : ac[k]) / 255.0;
+        if (distance(c, alvo) < (isMain ? 0.30 : 0.18)) {
+            if (isMain) mainHits++; else atkHits++;
+        }
+    }
+
+    bool keep = true;
+    if (mainHits >= 4) {
+        vec2 poke[7] = vec2[](vec2(0, 32), vec2(43, 44), vec2(73, 66), vec2(91, 117), vec2(0, 118), vec2(0), vec2(0));
+        vec2 bag[7] = vec2[](vec2(0, 122), vec2(90, 123), vec2(71, 176), vec2(48, 197), vec2(0, 224), vec2(0), vec2(0));
+        vec2 fight[7] = vec2[](vec2(320, 17), vec2(282, 41), vec2(233, 114), vec2(230, 124), vec2(245, 176), vec2(281, 222), vec2(320, 236));
+        vec2 run[7] = vec2[](vec2(96, 240), vec2(115, 209), vec2(160, 184), vec2(214, 209), vec2(235, 240), vec2(0), vec2(0));
+        keep = PokeBox(p, 0.0, 0.0, 40.0, 33.0) || PokeInPoly(p, poke, 5) ||
+               PokeInPoly(p, bag, 5) || PokeInPoly(p, fight, 7) || PokeInPoly(p, run, 5);
+    } else if (atkHits >= 4) {
+        // quatro golpes, texto "L + A" e botao voltar
+        keep = PokeBox(p, 144.0, 22.0, 320.0, 73.0) || PokeBox(p, 144.0, 73.5, 320.0, 123.0) ||
+               PokeBox(p, 144.0, 123.5, 320.0, 172.0) || PokeBox(p, 144.0, 172.5, 320.0, 222.0) ||
+               PokeBox(p, 204.0, 2.0, 320.0, 19.0) || PokeBox(p, 0.0, 206.0, 38.0, 240.0);
+    }
+    if (!keep) discard;
+}
+
 void main() {
+    PokeOverlay();
     highp vec2 position = frag_tex_coord * image_size.xy - 0.5;
     highp vec2 base = floor(position);
     mediump vec2 f = position - base;
